@@ -13,9 +13,9 @@ then
 end
 
 if getgenv().RealKidHubRunning == true then
-	warn("[RealKid] Script is already running")
+	warn("[SoTan] Script is already running")
 elseif getgenv().RealKidHubRunning == game.JobId then
-	warn("[RealKid] Script is already running")
+	warn("[SoTan] Script is already running")
 else
 	-- [RealKid fix] removido: loadstring de 2º loader externo e oculto
 	-- (github.com/traurobloxdeptrai/traukhoaito/anhdomixi.lua), sem relação
