@@ -1903,14 +1903,14 @@ end
 
 Build_GetInventoryByType = function(arg1)
     GetInventory()
-    local kasumiInventoryCache = getgenv().KasumiInventoryCache
-    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.ByType) ~= "table" then
+    local soTanInventoryCache = getgenv().SoTanInventoryCache
+    if type(soTanInventoryCache) ~= "table" or type(soTanInventoryCache.ByType) ~= "table" then
         return {}
     end
 
-    kasumiInventoryCache = kasumiInventoryCache.ByType[arg1]
-    if kasumiInventoryCache then
-        return kasumiInventoryCache
+    soTanInventoryCache = soTanInventoryCache.ByType[arg1]
+    if soTanInventoryCache then
+        return soTanInventoryCache
     end
 
     return {}
@@ -7684,7 +7684,7 @@ Crypto_Tween_Speed_2401 = function(cell1, up2, cell3, up4, up5)
                 r2 = getgenv()
                 r4 = pcall
                 u7 = 351990999
-                r6 = r2.KasumiInventoryModules
+                r6 = r2.SoTanInventoryModules
                 r5 = EnvCheck_LoadItem_15827(r6, _C16, r11)
                 if not _C16[1] then
                     return 200
@@ -7822,7 +7822,7 @@ end
 fn_2409 = function(up1, cell2)
     return function(arg1, arg2)
         up1.Run(function()
-            arg1.Instance:SetAttribute("KasumiParagraphText", arg2)
+            arg1.Instance:SetAttribute("SoTanParagraphText", arg2)
             arg1:Set(cell2[1].fn15(arg2))
         end)
     end
@@ -10070,7 +10070,7 @@ Helper_Humanoid_15064 = function(u)
     return F and F.Health>0
 end
 
-Crypto_Kasumi_Hub_M1_s_ng_kh_ng_15285 = function(up1, cell2, up3)
+Crypto_SoTan_Hub_M1_s_ng_kh_ng_15285 = function(up1, cell2, up3)
     return function()
         local r3, r4, r5
         local r7 = up1.GetValidator2
@@ -10464,7 +10464,7 @@ Crypto_Modules_2681 = function(cell1, cell2, cell3, cell4, cell5)
         end
 
         _C31[1] = 271109228
-        local r33 = Crypto_Kasumi_Hub_M1_s_ng_kh_ng_15285(r20, _C31, validator2)
+        local r33 = Crypto_SoTan_Hub_M1_s_ng_kh_ng_15285(r20, _C31, validator2)
         _C31[1] = 4706155
         local r34 = Loader_Dragonstorm_10857(r20, r30, cell3, r10, r33, r21)
         local r35 = function(u)
@@ -10789,12 +10789,12 @@ Loader_Fn_2770 = function()
     end
 end
 
-EnvCheck_kasumi_hop_data_lair_hop_2780 = function(arg1)
+EnvCheck_sotan_hop_data_lair_hop_2780 = function(arg1)
     local env
     if not arg1 and _G.AutoLairHop then
         env = getgenv()
-        env.KasumiLairStop = nil
-        pcall(delfile, "kasumi_hop_data/lair_hop.json")
+        env.SoTanLairStop = nil
+        pcall(delfile, "Sở Tân Hub/hop_data/lair_hop.json")
     end
 
     local r998 = _G
@@ -15276,10 +15276,15 @@ fn101 = function(arg1, arg2, arg3)
     return true
 end
 
-Http_kasumi_hop_data_1070 = function(cell1, up2, arg1, up4)
+Http_sotan_hop_data_1070 = function(cell1, up2, arg1, up4)
     return function()
-        if not isfolder("kasumi_hop_data") then
-            makefolder("kasumi_hop_data")
+        if isfolder and makefolder then
+            if not isfolder("Sở Tân Hub") then
+                makefolder("Sở Tân Hub")
+            end
+            if not isfolder("Sở Tân Hub/hop_data") then
+                makefolder("Sở Tân Hub/hop_data")
+            end
         end
 
         local r3 = up2
@@ -15316,7 +15321,7 @@ FindEvent = function(cell1, cell2, cell3, up4)
             r11 = r3 + 1800
         end
 
-        local r4 = Http_kasumi_hop_data_1070(cell1, r38, arg1, r11)
+        local r4 = Http_sotan_hop_data_1070(cell1, r38, arg1, r11)
         u12 = bit32.bxor(363267000, 161135089)
         pcall(r4)
         u9 = bit32.bxor(u9, 222061262)
@@ -17988,68 +17993,163 @@ Crypto_Data_4226 = function(up1, up2, up3, cell4)
             end
         end
 
-        r6 = {}
-        r4 = { name = "Nhân vật" }
-        r2 = bit32.bxor(r2, 771115527)
-        r11 = r14.Level.Value
-        local r13 = r14.Race
-        r14 = " " .. r30 .. "```"
-        r11 = r11 .. "\nTộc: " .. r13.Value .. r14
-        if not (not not r14) then
+        local function fmtNum(val)
+            local s = tostring(math.floor(tonumber(val) or 0))
+            local out = s:reverse():gsub("(%d%d%d)", "%1,"):reverse()
+            return (out:gsub("^,", ""))
         end
-        r4.value = "```Level: " .. r11
-        r4.inline = true
-        r5 = {
-            name = "Trái đang dùng",
-            value = "```" .. r15 .. "```",
-            inline = true,
-        }
-        r9 = {}
-        r2 = bit32.bxor(r2, 2917751256)
-        r9.name = "Võ nâng cao đã mở"
-        r12 = up3.fn123(r16)
-        r9.value = r12
-        r9.inline = false
-        r11 = {
-            name = "Trái trong kho từ 1.000.000 Beli",
-            value = up3.fn123(r7),
-            inline = false,
-        }
-        r7 = { name = "Vật phẩm Legendary / Mythical" }
-        r14 = up3.fn123
-        r8 = r14(r8)
-        r7.value = r8
-        if r2 + 307282580 == 436045503 then
-        end
-        r7.inline = false
-        r8 = {}
-        if 1708947304 + 186663895 == 178846738 then
-        end
-        r8.name = "Sea / Place"
-        if World3 then
-            r12 = "3"
-        elseif World2 then
-            r12 = "2"
-        else
-            r12 = "1"
+        local function fmtDur(sec)
+            sec = math.max(0, math.floor(tonumber(sec) or 0))
+            local h = math.floor(sec / 3600)
+            local m = math.floor((sec % 3600) / 60)
+            local s = sec % 60
+            if h > 0 then
+                return string.format("%dg %dp %ds", h, m, s)
+            elseif m > 0 then
+                return string.format("%dp %ds", m, s)
+            end
+            return string.format("%ds", s)
         end
 
-        r8.value = r12 .. " / `" .. game.PlaceId .. "`"
-        r14 = true
-        r8.inline = r14
-        r12 = { name = "Server" }
-        r15 = "`" .. game.JobId .. "`"
-        r12.value = r15
-        r12.inline = false
-        r6[1] = r4
-        r6[2] = r5
-        r6[3] = r9
-        r4 = 4
-        r6[r4] = r11
-        r6[5] = r7
-        r6[6] = r8
-        r6[7] = r12
-        return cell4[1](nil, r6, "Sở Tân Điếu Hub • Báo cáo tài khoản")
+        local curPlr = plr or game:GetService("Players").LocalPlayer
+        local pData = curPlr and curPlr:FindFirstChild("Data")
+        local curLv = (pData and pData:FindFirstChild("Level") and tonumber(pData.Level.Value)) or 0
+        local curBeli = (pData and pData:FindFirstChild("Beli") and tonumber(pData.Beli.Value)) or 0
+        local curFrags = (pData and pData:FindFirstChild("Fragments") and tonumber(pData.Fragments.Value)) or 0
+        local curBounty = (pData and pData:FindFirstChild("Bounty") and tonumber(pData.Bounty.Value)) or 0
+        local curHonor = (pData and pData:FindFirstChild("Honor") and tonumber(pData.Honor.Value)) or 0
+
+        local genv = getgenv()
+        if type(genv.__SoTanWebhookSession) ~= "table" then
+            genv.__SoTanWebhookSession = {
+                StartTime = os.time(),
+                StartLevel = curLv,
+                StartBeli = curBeli,
+                StartFrags = curFrags,
+                StoredFruits = 0,
+            }
+        end
+        local sess = genv.__SoTanWebhookSession
+        local elapsed = math.max(1, os.time() - (tonumber(sess.StartTime) or os.time()))
+        local deltaLv = curLv - (tonumber(sess.StartLevel) or curLv)
+        local deltaBeli = curBeli - (tonumber(sess.StartBeli) or curBeli)
+        local deltaFrags = curFrags - (tonumber(sess.StartFrags) or curFrags)
+        local lvPerHour = math.floor((deltaLv / elapsed) * 3600)
+
+        local signLv = deltaLv >= 0 and "+" or ""
+        local signBeli = deltaBeli >= 0 and "+" or "-"
+        local signFrags = deltaFrags >= 0 and "+" or "-"
+
+        local bountyLine = ""
+        if curBounty > 0 then
+            bountyLine = "\nBounty: " .. fmtNum(curBounty)
+        end
+        if curHonor > 0 then
+            bountyLine = bountyLine .. "\nHonor: " .. fmtNum(curHonor)
+        end
+
+        local activeAutos = {}
+        local autoLabels = {
+            { "AutoFarmGeneral", "Farm Level" },
+            { "AutoFarmNear", "Farm Near" },
+            { "FarmMastery_G", "Mastery Gun" },
+            { "FarmMastery_Dev", "Mastery Fruit" },
+            { "AutoRaidCastle", "Raid Castle" },
+            { "AutoFactory", "Factory" },
+            { "Auto_Soul_Guitar", "Soul Guitar" },
+            { "Auto_CakePrince", "Cake Prince" },
+            { "Auto_DoughKing", "Dough King" },
+            { "AutoTyrant", "Tyrant Boss" },
+            { "AutoEliteHunter", "Elite Hunter" },
+            { "AutoLair", "Leviathan Lair" },
+            { "Prehis_Find", "Săn Prehistoric" },
+            { "FindMirage", "Săn Mirage" },
+            { "AutofindKitIs", "Săn Kitsune" },
+            { "AutoBuyFruits", "Auto Gacha" },
+        }
+        for _, pair in ipairs(autoLabels) do
+            if _G[pair[1]] then
+                activeAutos[#activeAutos + 1] = pair[2]
+            end
+        end
+        local autoText = (#activeAutos > 0) and table.concat(activeAutos, ", ") or "Đang nghỉ / Không bật farm"
+
+        local rsPlayers = game:GetService("Players")
+        local plrCount = #rsPlayers:GetPlayers() .. "/" .. tostring(rsPlayers.MaxPlayers)
+        local seaStr = World3 and "Sea 3" or (World2 and "Sea 2" or "Sea 1")
+        local moonStr = ""
+        pcall(function()
+            if type(Getmoon) == "function" then
+                local m = Getmoon()
+                if type(m) == "string" and #m > 0 then
+                    moonStr = "\nTrăng: " .. m
+                end
+            end
+        end)
+
+        r2 = bit32.bxor(r2, 771115527)
+        r6 = {
+            {
+                name = "👤 Nhân vật",
+                value = "```Level: " .. tostring(r14.Level.Value) .. "\nTộc: " .. tostring(r14.Race.Value) .. " " .. tostring(r30) .. bountyLine .. "```",
+                inline = true,
+            },
+            {
+                name = "💰 Tài nguyên",
+                value = "```Beli: " .. fmtNum(curBeli) .. "\nFragments: " .. fmtNum(curFrags) .. "```",
+                inline = true,
+            },
+            {
+                name = "🍈 Trái đang dùng",
+                value = "```" .. tostring(r15) .. "```",
+                inline = true,
+            },
+            {
+                name = "📈 Thống kê phiên cày (" .. fmtDur(elapsed) .. ")",
+                value = "• Level: " .. signLv .. tostring(deltaLv) .. " (" .. fmtNum(sess.StartLevel) .. " → " .. fmtNum(curLv) .. " | ~" .. fmtNum(lvPerHour) .. " lv/giờ)\n"
+                    .. "• Beli: " .. signBeli .. fmtNum(math.abs(deltaBeli)) .. " | Fragments: " .. signFrags .. fmtNum(math.abs(deltaFrags)) .. "\n"
+                    .. "• Trái đã cất trong phiên: " .. tostring(tonumber(sess.StoredFruits) or 0),
+                inline = false,
+            },
+            {
+                name = "⚙️ Trạng thái Auto",
+                value = "```" .. autoText .. "```",
+                inline = true,
+            },
+            {
+                name = "🌐 Server / Sea",
+                value = "```" .. seaStr .. " (" .. tostring(game.PlaceId) .. ")\nNgười chơi: " .. plrCount .. moonStr .. "```",
+                inline = true,
+            },
+            {
+                name = "🥊 Võ nâng cao đã mở",
+                value = up3.fn123(r16),
+                inline = false,
+            },
+            {
+                name = "🍎 Trái trong kho từ 1.000.000 Beli",
+                value = up3.fn123(r7),
+                inline = false,
+            },
+            {
+                name = "⚔️ Vật phẩm Legendary / Mythical",
+                value = up3.fn123(r8),
+                inline = false,
+            },
+            {
+                name = "🆔 Server JobID",
+                value = "```" .. tostring(game.JobId) .. "```",
+                inline = false,
+            },
+        }
+        if _G.SoTanWebhookIncludeJoin ~= false then
+            r6[#r6 + 1] = {
+                name = "🚀 Lệnh Join Nhanh",
+                value = '```lua\ngame:GetService("TeleportService"):TeleportToPlaceInstance(' .. tostring(game.PlaceId) .. ', "' .. tostring(game.JobId) .. '", game.Players.LocalPlayer)\n```',
+                inline = false,
+            }
+        end
+        return cell4[1](nil, r6, "📊 Sở Tân Điếu Hub • Báo cáo tài khoản")
     end
 end
 
@@ -20533,7 +20633,7 @@ Crypto_Fn_4498 = function(cell1, cell2, cell3, cell4)
         local u8
         u4 = nil
         _C5[1] = false
-        ;((getgenv().KasumiRawNotice).Event):Connect(function(arg1)
+        ;((getgenv().SoTanRawNotice).Event):Connect(function(arg1)
             local r28
             if _G.FarmBlazeEM then
                 r28 = arg1
@@ -20877,7 +20977,8 @@ Loader_Webhook_B_o_c_o_t_i_kho_4688 = function(cell1, up2)
                 _pc = 8700039
             elseif _pc == 8700019 then
                 r2 = tick()
-                _pc = 300 <= r2 - cell1[1] and 8700001 or 8700039
+                local _intervalSec = math.clamp(tonumber(_G.SoTanWebhookInterval) or 5, 1, 60) * 60
+                _pc = _intervalSec <= r2 - cell1[1] and 8700001 or 8700039
             elseif _pc == 8700036 then
                 _pc = _G.WebhookProfile and 8700019 or 8700039
             else
@@ -21738,7 +21839,7 @@ ShouldFarmRainbow = function()
         return not r5
     end
 
-    return type(getgenv().KasumiInventoryCache) == "table"
+    return type(getgenv().SoTanInventoryCache) == "table"
 end
 
 fn16 = function(up1, up2)
@@ -21776,9 +21877,17 @@ Enabled_3 = function(up1)
 end
 
 Http_HttpService_12561 = function()
+    if isfolder and makefolder then
+        if not isfolder("Sở Tân Hub") then
+            makefolder("Sở Tân Hub")
+        end
+        if not isfolder("Sở Tân Hub/hop_data") then
+            makefolder("Sở Tân Hub/hop_data")
+        end
+    end
     local HttpService = game:GetService("HttpService")
     local r3 = HttpService.JSONEncode
-    writefile("kasumi_hop_data/lair_hop.json", r3(HttpService, { at = os.time(), count = 0 }))
+    writefile("Sở Tân Hub/hop_data/lair_hop.json", r3(HttpService, { at = os.time(), count = 0 }))
 end
 
 Loop = function(cell1, cell2, up3, up4)
@@ -21906,7 +22015,7 @@ Loop = function(cell1, cell2, up3, up4)
                                     if 4 < r2 - u3 then
                                         r2 = getgenv()
                                         u3 = game.JobId
-                                        if r2.KasumiLairStop ~= u3 then
+                                        if r2.SoTanLairStop ~= u3 then
                                             u3 = cell2[1].HopHold
                                             r2 = u3()
                                         else
@@ -22800,6 +22909,36 @@ Random_2 = function(cell1, up2)
                     r3 = up2.Say
                     r4 = table.pack(up2.fn15("Đã random xong, trái nằm trong balo"))
                     r3("Random Fruits", table.unpack(r4, 1, r4.n))
+                    if _G.WebhookGacha and type(Http_SoTan_Hub_6707) == "function" then
+                        local _whSender = Http_SoTan_Hub_6707({ game:GetService("HttpService") })
+                        task.spawn(function()
+                            pcall(function()
+                                task.wait(0.8)
+                                local fruitName = nil
+                                local ch = plr and plr.Character
+                                if ch then
+                                    for _, tool in ipairs(ch:GetChildren()) do
+                                        if tool:IsA("Tool") then
+                                            local orig = tostring(tool:GetAttribute("OriginalName") or tool.Name)
+                                            if string.find(orig, "Fruit", 1, true) or (tool:FindFirstChild("Handle") and string.find(tool.Name, "Fruit", 1, true)) then
+                                                fruitName = orig
+                                                break
+                                            end
+                                        end
+                                    end
+                                end
+                                local pData = plr and plr:FindFirstChild("Data")
+                                local curLv = (pData and pData:FindFirstChild("Level") and tostring(pData.Level.Value)) or "?"
+                                local curBeli = (pData and pData:FindFirstChild("Beli") and tostring(pData.Beli.Value)) or "?"
+                                local fields = {
+                                    { name = "🎲 Kết quả", value = "```" .. (fruitName or "Đã random thành công (kiểm tra Balo/Kho)") .. "```", inline = false },
+                                    { name = "👤 Level / Beli còn lại", value = "```Level: " .. curLv .. "\nBeli: " .. curBeli .. "```", inline = true },
+                                    { name = "🌐 Server", value = "```PlaceId: " .. tostring(game.PlaceId) .. "\nJobId: " .. tostring(game.JobId) .. "```", inline = true },
+                                }
+                                _whSender(nil, fields, "🎲 Sở Tân Điếu Hub • Random Trái (Gacha)", 14065698)
+                            end)
+                        end)
+                    end
                 end
 
                 return true
@@ -23558,8 +23697,8 @@ Build_LowCpu = function(up1)
                 n.Transparency = 1
             end
         end}
-        if getgenv().KasumiLowCpuConnection then
-            getgenv().KasumiLowCpuConnection:Disconnect()
+        if getgenv().SoTanLowCpuConnection then
+            getgenv().SoTanLowCpuConnection:Disconnect()
         end
 
         local n, H, m, P, M, p = {}, 1, 0, {}, 1, 0
@@ -23574,7 +23713,7 @@ Build_LowCpu = function(up1)
             end
         end)
 
-        getgenv().KasumiLowCpuConnection=U
+        getgenv().SoTanLowCpuConnection=U
         task.spawn(function()
             local N, a = up1.Rest(), {replicated, workspace}
             while U.Connected do
@@ -25449,7 +25588,7 @@ run_9 = function(up1, cell2)
                                     r3 = getrawmetatable(game)
                                     r4 = r3.__namecall
                                     setreadonly(r3, false)
-                                    r6 = getgenv().KasumiOriginalNamecall
+                                    r6 = getgenv().SoTanOriginalNamecall
                                     r3.__namecall = r6
                                     setreadonly(r3, true)
                                     r5 = 4294852578
@@ -25468,7 +25607,7 @@ run_9 = function(up1, cell2)
                                 u9 = bit32.bxor(r2, 459082837)
                                 u9 = bit32.bxor(u9, bit32.bxor(r2, 52795048))
                                 pcall(fn_6057(camera, r18, r17))
-                                if r3 and r3.__namecall == getgenv().KasumiOriginalNamecall then
+                                if r3 and r3.__namecall == getgenv().SoTanOriginalNamecall then
                                     r7 = setreadonly
                                     r7(r3, false)
                                     r3.__namecall = r4
@@ -27255,7 +27394,7 @@ run_10 = function(up1)
     end
 end
 
-Loader_Kasumi_Hub_kh_ng_b_m_c_p_6239 = function(up1, up2)
+Loader_SoTan_Hub_kh_ng_b_m_c_p_6239 = function(up1, up2)
     return function()
         local r2, result, r4, r5, r6, r8, _pcall, r12
         local r14 = {}
@@ -28565,7 +28704,7 @@ ScanServer = function(up1)
             return false
         end
 
-        if not up1.NextServer("kasumi_hop_data/visited.json", arg1) then
+        if not up1.NextServer("Sở Tân Hub/hop_data/visited.json", arg1) then
             return false
         end
 
@@ -28584,7 +28723,7 @@ AntiDebug_FishSlapMinigame_6377 = function(up1)
             if _G.Auto_Slap_Dodge and c and c.Enabled and not F.SavedNamecall then
                 F.SavedNamecall=H.__namecall
                 setreadonly(H, false)
-                H.__namecall=getgenv().KasumiOriginalNamecall
+                H.__namecall=getgenv().SoTanOriginalNamecall
                 setreadonly(H, true)
             else
                 local m, P = F.SavedNamecall
@@ -28596,7 +28735,7 @@ AntiDebug_FishSlapMinigame_6377 = function(up1)
                 end
 
                 if P then
-                    if H.__namecall == getgenv().KasumiOriginalNamecall then
+                    if H.__namecall == getgenv().SoTanOriginalNamecall then
                         setreadonly(H, false)
                         H.__namecall=F.SavedNamecall
                         setreadonly(H, true)
@@ -34084,203 +34223,224 @@ EnvCheck_JumpPower_6674 = function(up1, up2)
     end
 end
 
-Http_Kasumi_Hub_6707 = function(cell1)
-    return function(arg1, arg2, arg3)
-        local u11
-        local r2, r4, r13, r15, r17
-        local r1 = request
-        if not r1 then
-            r1 = http_request
-            if not r1 then
-                r4 = 0
-                if syn then
-                    r1 = syn.request
-                    r4 = 0
-                    if r1 then
-                        r4 = 9
-                    end
-                end
+Http_SoTan_Hub_6707 = function(cell1)
+    local httpSvc = (type(cell1) == "table" and type(cell1[1]) == "table" and type(cell1[1].JSONEncode) == "function")
+        and cell1[1]
+        or game:GetService("HttpService")
 
-                if r4 == 0 then
-                    local _pc4 = -1
-                    while _pc4 do
-                        if _pc4 == -1 then
-                            _pc4 = http and 8700056 or 8700049
-                        elseif _pc4 == 8700046 then
-                            r1 = fluxus.request
-                            break
-                        elseif _pc4 == 8700049 then
-                            if r4 ~= 0 then
-                                break
-                            end
+    local COLOR_PRESETS = {
+        ["Vàng Sở Tân (Mặc định)"] = 14065698,
+        ["Vàng đậm"] = 10384416,
+        ["Vàng nhạt"] = 16309368,
+        ["Xanh lá"] = 5763719,
+        ["Xanh dương"] = 3447003,
+        ["Đỏ cảnh báo"] = 15548997,
+    }
 
-                            _pc4 = 8700050
-                        elseif _pc4 == 8700050 then
-                            r1 = fluxus
-                            if r1 then
-                                _pc4 = 8700046
-                            else
-                                break
-                            end
-                        elseif _pc4 == 8700056 then
-                            r1 = http.request
-                            if r1 then
-                                break
-                            end
+    local function getHttpRequest()
+        local genv = (type(getgenv) == "function" and getgenv()) or {}
+        if type(request) == "function" then return request end
+        if type(http_request) == "function" then return http_request end
+        if type(arceus_request) == "function" then return arceus_request end
+        if type(genv.request) == "function" then return genv.request end
+        if type(genv.http_request) == "function" then return genv.http_request end
+        if type(_G.request) == "function" then return _G.request end
+        if type(_G.http_request) == "function" then return _G.http_request end
+        if type(arceus) == "table" and type(arceus.request) == "function" then return arceus.request end
+        if type(genv.arceus) == "table" and type(genv.arceus.request) == "function" then return genv.arceus.request end
+        if type(fluxus) == "table" and type(fluxus.request) == "function" then return fluxus.request end
+        if type(genv.fluxus) == "table" and type(genv.fluxus.request) == "function" then return genv.fluxus.request end
+        if type(syn) == "table" and type(syn.request) == "function" then return syn.request end
+        if type(genv.syn) == "table" and type(genv.syn.request) == "function" then return genv.syn.request end
+        if type(krnl) == "table" and type(krnl.request) == "function" then return krnl.request end
+        if type(delta) == "table" and type(delta.request) == "function" then return delta.request end
+        if type(codex) == "table" and type(codex.request) == "function" then return codex.request end
+        if type(http) == "table" and type(http.request) == "function" then return http.request end
+        if type(genv.http) == "table" and type(genv.http.request) == "function" then return genv.http.request end
+        return nil
+    end
 
-                            _pc4 = 8700049
-                        else
-                            break
-                        end
-                    end
-                end
+    local function getAvatarUrl(curPlr)
+        local genv = (type(getgenv) == "function" and getgenv()) or {}
+        if type(genv.__SoTanWebhookAvatar) == "string" and #genv.__SoTanWebhookAvatar > 0 then
+            return genv.__SoTanWebhookAvatar
+        end
+        local fallback = "https://tr.rbxcdn.com/180DAY-06ca6becd9b29dd154141fc395e104cd/150/150/Image/Png/noFilter"
+        local ok, url = pcall(function()
+            local ps = game:GetService("Players")
+            return ps:GetUserThumbnailAsync(curPlr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
+        end)
+        if ok and type(url) == "string" and string.find(url, "^https?://") then
+            genv.__SoTanWebhookAvatar = url
+            return url
+        end
+        return fallback
+    end
 
-                r2 = 3089298560
-            end
+    local function clampText(s, maxLen)
+        s = tostring(s or "")
+        if #s <= maxLen then
+            return s
+        end
+        return string.sub(s, 1, math.max(1, maxLen - 3)) .. "..."
+    end
+
+    return function(arg1, arg2, arg3, arg4)
+        local reqFn = getHttpRequest()
+        local defaultUrl = "https://discord.com/api/webhooks/1588502042589270056/uRAcCngqRXNzcQQWUbfvOdBYq2w45B79wEQUSmmZfD5Ab7Xu2wSVOBUYUOoO4zPw_wCV"
+        local url = _G.DiscordWebhookURL
+        if type(url) ~= "string" or url == "" then
+            url = defaultUrl
+        end
+        if type(url) ~= "string" or not string.find(url, "^https?://") then
+            return false, "Chưa nhập URL webhook Discord hợp lệ"
+        end
+        if type(reqFn) ~= "function" then
+            return false, "Executor không hỗ trợ HTTP request (Arceus X cần bật quyền HTTP)"
         end
 
-        local r6 = 0
-        local r7 = r1
-        local r8 = _G.DiscordWebhookURL
-        if not r7 or not r8 or r8 == "" then
-            return false, "Chưa nhập URL webhook hoặc executor không hỗ trợ request"
+        local curPlr = plr or game:GetService("Players").LocalPlayer
+        local avatarUrl = getAvatarUrl(curPlr)
+        local displayName = (curPlr and curPlr.DisplayName) or "Player"
+        local userName = (curPlr and curPlr.Name) or "Unknown"
+
+        local colorVal = 14065698
+        if type(arg4) == "number" then
+            colorVal = arg4
+        elseif type(_G.SoTanWebhookColor) == "number" then
+            colorVal = _G.SoTanWebhookColor
+        elseif type(_G.SoTanWebhookColor) == "string" and COLOR_PRESETS[_G.SoTanWebhookColor] then
+            colorVal = COLOR_PRESETS[_G.SoTanWebhookColor]
         end
 
-        local r9 = {
-            username = "Sở Tân Điếu Hub",
-            avatar_url = "https://tr.rbxcdn.com/180DAY-06ca6becd9b29dd154141fc395e104cd/150/150/Image/Png/noFilter",
-        }
-        r4 = {}
-        r1 = {}
-        arg3 = arg3 or "Sở Tân Điếu Hub Notification"
-        r1.title = arg3
-        r1.color = 39423
-        local r12 = r9.avatar_url
-        local r5 = { url = r12 }
-        r1.thumbnail = r5
-        u11 = plr.Name .. "||"
-        r1.description = "**Theo dõi phiên chơi**\nTài khoản: ||" .. u11
-        if not arg2 then
-            arg2 = {}
-            r2 = {
-                name = "Thông báo",
-                value = "```" .. arg1 .. "```",
-                inline = false,
+        local accountLine
+        if _G.SoTanWebhookHideName == false then
+            accountLine = displayName .. " (`@" .. userName .. "`)"
+        else
+            accountLine = "||" .. userName .. "||"
+        end
+
+        local fields = arg2
+        if type(fields) ~= "table" then
+            local seaNum = World3 and "3" or (World2 and "2" or "1")
+            local ps = game:GetService("Players")
+            local plrCount = #ps:GetPlayers() .. "/" .. tostring(ps.MaxPlayers)
+            fields = {
+                {
+                    name = "Thông báo",
+                    value = "```" .. clampText(arg1 or "", 980) .. "```",
+                    inline = false,
+                },
+                {
+                    name = "Sea / Place",
+                    value = "Sea " .. seaNum .. " / `" .. tostring(game.PlaceId) .. "` (" .. plrCount .. ")",
+                    inline = true,
+                },
+                {
+                    name = "Server JobID",
+                    value = "```" .. tostring(game.JobId) .. "```",
+                    inline = false,
+                },
             }
-            r5 = { name = "Sea / Place" }
-            u11 = World3
-            if u11 then
-                u11 = "3"
-            elseif World2 then
-                u11 = "2"
-            else
-                u11 = "1"
-            end
-
-            r5.value = u11 .. " / `" .. game.PlaceId .. "`"
-            r5.inline = true
-            r12 = 1969677652
-            u11 = { name = "Server", value = "`" .. game.JobId .. "`" }
-            r13 = false
-            u11.inline = r13
-            arg2[1] = r2
-            r2 = 2
-            arg2[r2] = r5
-            r2 = 3
-            arg2[r2] = u11
-            r2 = 1969677652 + 1474112640
-        end
-
-        r1.fields = arg2
-        r1.footer = { text = "Sở Tân Điếu Hub" }
-        r5 = os.date("!%Y-%m-%dT%H:%M:%SZ")
-        r1.timestamp = r5
-        r4[1] = r1
-        r9.embeds = r4
-        u11 = not r7
-        r2 = 4240237952
-        if _G.DiscordPingMode ~= "Discord ID" then
-            if _G.DiscordPingMode == "Everyone" then
-                r9.content = "@everyone"
-                r1 = { "everyone" }
-                u11 = { parse = r1 }
-                r9.allowed_mentions = u11
+            if _G.SoTanWebhookIncludeJoin ~= false then
+                fields[#fields + 1] = {
+                    name = "🚀 Lệnh Join Nhanh",
+                    value = '```lua\ngame:GetService("TeleportService"):TeleportToPlaceInstance(' .. tostring(game.PlaceId) .. ', "' .. tostring(game.JobId) .. '", game.Players.LocalPlayer)\n```',
+                    inline = false,
+                }
             end
         else
-            r2 = _G.DiscordPingID or ""
-            r2 = tostring(r2)
-            arg2 = r2
-            arg1 = arg2.match
-            arg1 = arg1(arg2, "^%d+$")
-            if not arg1 then
+            local safeFields = {}
+            for idx = 1, math.min(#fields, 25) do
+                local f = fields[idx]
+                if type(f) == "table" then
+                    safeFields[#safeFields + 1] = {
+                        name = clampText(f.name or "Thông tin", 250),
+                        value = clampText(f.value or "—", 1000),
+                        inline = f.inline == true,
+                    }
+                end
+            end
+            fields = safeFields
+        end
+
+        local payload = {
+            username = "Sở Tân Điếu Hub",
+            avatar_url = avatarUrl,
+            embeds = {
+                {
+                    title = clampText(arg3 or "Sở Tân Điếu Hub Notification", 250),
+                    color = colorVal,
+                    thumbnail = { url = avatarUrl },
+                    description = "**Theo dõi phiên chơi**\nTài khoản: " .. accountLine,
+                    fields = fields,
+                    footer = {
+                        text = "Sở Tân Điếu Hub • " .. os.date("%H:%M:%S %d/%m/%Y"),
+                        icon_url = avatarUrl,
+                    },
+                    timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ"),
+                },
+            },
+        }
+
+        if _G.DiscordPingMode == "Everyone" then
+            payload.content = "@everyone"
+            payload.allowed_mentions = { parse = { "everyone" } }
+        elseif _G.DiscordPingMode == "Discord ID" then
+            local uid = tostring(_G.DiscordPingID or ""):match("^%d+$")
+            if not uid then
                 return false, "Discord User ID phải chỉ gồm chữ số"
             end
-
-            r9.content = "<@" .. r2 .. ">"
-            u11 = 3443790292
-            r5 = { users = { r2 } }
-            r9.allowed_mentions = r5
-            r1 = bit32.bor(3422814592 - 4273991596, 0)
+            payload.content = "<@" .. uid .. ">"
+            payload.allowed_mentions = { users = { uid } }
         end
 
-        r4 = pcall
-        r5 = function()
-            local r3 = table.pack(r7({
-                Url = r8,
+        local okEnc, encodedBody = pcall(function()
+            return httpSvc:JSONEncode(payload)
+        end)
+        if not okEnc or type(encodedBody) ~= "string" then
+            return false, "Lỗi mã hóa JSON: " .. tostring(encodedBody)
+        end
+
+        local startClock = tick()
+        local lastOk, lastMsg = false, "Không gửi được"
+        for attempt = 1, 3 do
+            local okReq, res = pcall(reqFn, {
+                Url = url,
                 Method = "POST",
                 Headers = { ["Content-Type"] = "application/json" },
-                Body = cell1[1]:JSONEncode(r9),
-            }))
-            table.unpack(r3, 1, r3.n)
-            table.unpack(r3, 1, r3.n)
-            table.unpack(r3, 1, r3.n)
-            return table.unpack(r3, 1, r3.n)
-        end
-
-        r1, r2 = r4(r5)
-        if r1 then
-            r4 = type(r2) == "table"
-            if r4 then
-                r4 = r2.StatusCode == 200
-                if r4 then
-                    r5 = nil
+                Body = encodedBody,
+            })
+            if okReq and type(res) == "table" then
+                local code = tonumber(res.StatusCode) or 0
+                if code == 200 or code == 204 then
+                    local ms = math.floor((tick() - startClock) * 1000)
+                    return true, "HTTP " .. tostring(code) .. " (" .. tostring(ms) .. "ms)"
+                elseif code == 429 and attempt < 3 then
+                    local waitSec = 1.5
+                    pcall(function()
+                        local decoded = httpSvc:JSONDecode(res.Body or "")
+                        if type(decoded) == "table" and tonumber(decoded.retry_after) then
+                            waitSec = math.clamp(tonumber(decoded.retry_after), 0.5, 8)
+                        end
+                    end)
+                    lastOk, lastMsg = false, "HTTP 429 (Rate limit)"
+                    task.wait(waitSec)
+                elseif code >= 500 and attempt < 3 then
+                    lastOk, lastMsg = false, "HTTP " .. tostring(code)
+                    task.wait(1.5)
                 else
-                    r4 = r2.StatusCode == 204
-                    r5 = nil
+                    return false, "HTTP " .. tostring(code)
                 end
             else
-                r5 = nil
-            end
-
-            if r6 == 0 then
-                r12 = type(r2)
-                r15 = nil
-                r17 = nil
-                if r12 == "table" then
-                    r17 = r2.StatusCode
-                    r1 = nil
-                    r15 = nil
-                    if r17 then
-                        r15 = tostring
-                        r6 = 40
-                    else
-                        r17 = r1
-                    end
+                lastOk, lastMsg = false, tostring(res)
+                if attempt < 3 then
+                    task.wait(1.2)
                 end
-
-                if r6 == 0 then
-                    r15 = tostring
-                    r17 = "không rõ"
-                end
-
-                return r4, "HTTP " .. r15(r17)
             end
-        else
-            r4 = r1
-            r5 = tostring(r2)
         end
 
-        return r4, r5
+        return lastOk, lastMsg
     end
 end
 
@@ -34663,18 +34823,18 @@ Helper_Relic_6791 = function(up1, up2)
 end
 
 Build_GetIn = function(arg1)
-    local kasumiInventoryCache
+    local soTanInventoryCache
     if GetBP(arg1) then
         return true
     end
 
     GetInventory()
-    kasumiInventoryCache = getgenv().KasumiInventoryCache
-    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.ByName) ~= "table" then
+    soTanInventoryCache = getgenv().SoTanInventoryCache
+    if type(soTanInventoryCache) ~= "table" or type(soTanInventoryCache.ByName) ~= "table" then
         return false
     end
 
-    arg1 = kasumiInventoryCache.ByName[arg1] ~= nil
+    arg1 = soTanInventoryCache.ByName[arg1] ~= nil
     if arg1 then
         return arg1
     end
@@ -34969,8 +35129,8 @@ end
 
 Http_HttpService_6850 = function(up1, up2, up3)
     return function()
-        local decoded = "local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().KasumiConfig=h:JSONDecode(j)"
-        setclipboard(decoded:format("HttpService", "Players", up1:JSONEncode(getgenv().Flags), "KasumiHub", "KasumiHub", "KasumiHub/save2", "KasumiHub/save2", "KasumiHub/save2/(", ").json"))
+        local decoded = "local h=game:GetService(%q);local p=game:GetService(%q).LocalPlayer;local j=%q;if makefolder and isfolder then if not isfolder(%q) then makefolder(%q) end;if not isfolder(%q) then makefolder(%q) end end;if writefile then writefile(%q..p.Name..%q,j) end;getgenv().SoTanConfig=h:JSONDecode(j)"
+        setclipboard(decoded:format("HttpService", "Players", up1:JSONEncode(getgenv().Flags), "Sở Tân Hub", "Sở Tân Hub", "Sở Tân Hub/save2", "Sở Tân Hub/save2", "Sở Tân Hub/save2/(", ").json"))
         up2:Notify({
             Title = "Thành Công",
             Text = up3("Đã copy config. Dán vào executor trước khi chạy Sở Tân Điếu Hub."),
@@ -37721,10 +37881,15 @@ fn118 = function(up1)
     end
 end
 
-Http_kasumi_hop_data_1383 = function(arg1, up2, up3)
+Http_sotan_hop_data_1383 = function(arg1, up2, up3)
     return function()
-        if not isfolder("kasumi_hop_data") then
-            makefolder("kasumi_hop_data")
+        if isfolder and makefolder then
+            if not isfolder("Sở Tân Hub") then
+                makefolder("Sở Tân Hub")
+            end
+            if not isfolder("Sở Tân Hub/hop_data") then
+                makefolder("Sở Tân Hub/hop_data")
+            end
         end
 
         writefile(arg1, up2:JSONEncode(up3))
@@ -37902,7 +38067,7 @@ NextServer = function(arg1, arg2)
         break
     end
 
-    u6 = Http_kasumi_hop_data_1383(arg1, r14, r2)
+    u6 = Http_sotan_hop_data_1383(arg1, r14, r2)
     pcall(u6)
     return r10, #r8
 end
@@ -41866,10 +42031,10 @@ fn_8824 = function(up1)
     end
 end
 
-Helper_KasumiParagraphText_8830 = function(up1)
+Helper_SoTanParagraphText_8830 = function(up1)
     return function(arg1)
         local r1 = arg1.Instance
-        if r1:GetAttribute("KasumiParagraphText") ~= "Đã có Cursed Dual Katana." then
+        if r1:GetAttribute("SoTanParagraphText") ~= "Đã có Cursed Dual Katana." then
             r1 = (_G.AutoCDKFully or _G.AutoYamaCDK or _G.AutoTushitaCDK) and "Đang kiểm tra quest..." or "Đã tắt cả ba chế độ CDK."
             up1(arg1, r1)
         end
@@ -42002,7 +42167,7 @@ EnvCheck_Draco_8922 = function(up1, up2, up3)
                     if GetIn("Rainbow Saviour") then
                         r2 = 12
                     else
-                        r6 = getgenv().KasumiInventoryCache
+                        r6 = getgenv().SoTanInventoryCache
                         if type(r6) ~= "table" then
                             r2 = 12
                         else
@@ -44653,24 +44818,24 @@ Body_2 = function()
 end
 
 FruitStock = function(arg1)
-    local kasumiInventoryCache = getgenv().KasumiInventoryCache
+    local soTanInventoryCache = getgenv().SoTanInventoryCache
     local r3
-    if type(kasumiInventoryCache) ~= "table" then
+    if type(soTanInventoryCache) ~= "table" then
         return 0
     end
 
-    if type(kasumiInventoryCache.ByName) ~= "table" then
+    if type(soTanInventoryCache.ByName) ~= "table" then
         return 0
     end
 
-    r3 = kasumiInventoryCache.ByName[arg1]
+    r3 = soTanInventoryCache.ByName[arg1]
     if not r3 then
         return 0
     end
 
-    kasumiInventoryCache = tonumber(r3.Count)
-    if kasumiInventoryCache then
-        return kasumiInventoryCache
+    soTanInventoryCache = tonumber(r3.Count)
+    if soTanInventoryCache then
+        return soTanInventoryCache
     end
 
     return 0
@@ -47389,7 +47554,7 @@ fn10 = function()
         return nil
     end
 
-    u=getgenv().KasumiInventoryCache
+    u=getgenv().SoTanInventoryCache
     local F = type(u) == "table" and type(u.ByName) == "table" and u.ByName["Shadow Sovereign"]
     u = if type(F) == "table" then F.Type == "Title" or false else false
     local F, n = getgenv(), {Value = u}
@@ -47634,10 +47799,10 @@ Loader_Saber_9945 = function(up1, up2)
     end
 end
 
-EnvCheck_KasumiHub_save2_10006 = function(up1, up2)
+EnvCheck_SoTanHub_save2_10006 = function(up1, up2)
     return function()
         local r3 = game
-        local r2 = "KasumiHub/save2" .. "/" .. r3:GetService("Players").LocalPlayer.Name .. ".json"
+        local r2 = "Sở Tân Hub/save2" .. "/" .. r3:GetService("Players").LocalPlayer.Name .. ".json"
         if isfile and isfile(r2) then
             delfile(r2)
         end
@@ -51159,16 +51324,16 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
         if not arg1 then
             r2 = getgenv()
             local _pc2
-            _pc2 = r2.KasumiMenuHopOpening and 8700523 or 8700511
+            _pc2 = r2.SoTanMenuHopOpening and 8700523 or 8700511
             while _pc2 do
                 if _pc2 == 8700523 then
-                    r2 = tick() - getgenv().KasumiMenuHopOpening < 5
+                    r2 = tick() - getgenv().SoTanMenuHopOpening < 5
                     r4 = 2588158665
                     _pc2 = r2 and 8700536 or 8700511
                 elseif _pc2 == 8700511 then
                     r2 = getgenv()
                     r5 = tick()
-                    r2.KasumiMenuHopOpening = r5
+                    r2.SoTanMenuHopOpening = r5
                     r1 = bit32.bxor(bit32.bxor(r1, 310622358), 310622358)
                     break
                 elseif _pc2 == 8700536 then
@@ -51459,7 +51624,7 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
             r6 = getrawmetatable(game)
             r7 = r6.__namecall
             setreadonly(r6, false)
-            r3 = getgenv().KasumiOriginalNamecall
+            r3 = getgenv().SoTanOriginalNamecall
             r6.__namecall = r3
             r4 = pcall
             _C13[1] = 481666337
@@ -51476,13 +51641,18 @@ AntiDebug_HttpService_10497 = function(cell1, cell2)
             r4 = setreadonly
             r4(r6, true)
             if r2 and r3 then
-                if not isfolder("kasumi_hop_data") then
-                    makefolder("kasumi_hop_data")
+                if isfolder and makefolder then
+                    if not isfolder("Sở Tân Hub") then
+                        makefolder("Sở Tân Hub")
+                    end
+                    if not isfolder("Sở Tân Hub/hop_data") then
+                        makefolder("Sở Tân Hub/hop_data")
+                    end
                 end
 
                 r21 = game
                 r20 = r21:GetService("Players")
-                r2 = "kasumi_hop_data" .. "\\" .. r20.LocalPlayer.Name
+                r2 = "Sở Tân Hub/hop_data" .. "\\" .. r20.LocalPlayer.Name
                 if isfolder(r2) then
                     r34 = r2
                 else
@@ -55381,7 +55551,7 @@ Cells = function(up1)
 end
 
 EnvCheck_Fn_10876 = function(arg1)
-    return (getgenv().KasumiInventoryModules.Config.match)(arg1.ItemId):unwrap().Quality
+    return (getgenv().SoTanInventoryModules.Config.match)(arg1.ItemId):unwrap().Quality
 end
 
 Dodge_2 = function(up1)
@@ -58483,7 +58653,7 @@ Crypto_d_studs_8463 = function(cell1, arg22)
                 _pc = r2 and 19800056 or 19800014
             elseif _pc == 19800014 then
                 billboardGui = Instance.new("BillboardGui")
-                billboardGui.Name = "KASUMI_" .. arg1
+                billboardGui.Name = "SOTAN_" .. arg1
                 billboardGui.Adornee = arg2
                 billboardGui.AlwaysOnTop = true
                 r4 = 1
@@ -58657,7 +58827,7 @@ Helper_Part_6880 = function(up1, up2, up3, cell4)
                 _pc = 22900017
             elseif _pc == 13200223 then
                 r38 = Instance.new("Part")
-                r38.Name = "KASUMI_Npc_" .. arg2
+                r38.Name = "SOTAN_Npc_" .. arg2
                 r5 = 1
                 r7 = 1
                 r38.Size = Vector3.new(r5, 1, r7)
@@ -62989,9 +63159,12 @@ Helper_WaterBase_8638 = function(u, F)
     return true
 end
 
-Http_KasumiHub_boatways_json_13932 = function(up1)
+Http_SoTanHub_boatways_json_13932 = function(up1)
     return function()
-        writefile("KasumiHub/boatways.json", game:GetService("HttpService"):JSONEncode(up1))
+        if isfolder and makefolder and not isfolder("Sở Tân Hub") then
+            makefolder("Sở Tân Hub")
+        end
+        writefile("Sở Tân Hub/boatways.json", game:GetService("HttpService"):JSONEncode(up1))
     end
 end
 
@@ -63072,7 +63245,7 @@ Loader_Fn_9404 = function(up1)
         end
 
         arg1 = pcall
-        r5 = Http_KasumiHub_boatways_json_13932(r4)
+        r5 = Http_SoTanHub_boatways_json_13932(r4)
         arg1(r5)
     end
 end
@@ -63632,11 +63805,11 @@ Loader_Fn_13722 = function(cell1, cell2)
             local _tfor_fn, _tfor_st, _tfor_var = {}, {}, {}
             local r3, r4, r5, r7, _ipairs
             local r2
-            if isfile("KasumiHub/boatways.json") then
+            if isfile("Sở Tân Hub/boatways.json") then
                 _ipairs = ipairs
                 r4 = game:GetService("HttpService")
                 r2 = r4.JSONDecode
-                r5 = table.pack(readfile("KasumiHub/boatways.json"))
+                r5 = table.pack(readfile("Sở Tân Hub/boatways.json"))
                 r2, r3, r4 = _ipairs(r2(r4, table.unpack(r5, 1, r5.n)))
                 _tfor_fn[1], _tfor_st[1], _tfor_var[1] = __tfor_prep(r2, r3, r4)
                 local _pc2 = 22900002
@@ -65658,14 +65831,14 @@ end
 
 Build_GetM = function(arg1)
     GetInventory()
-    local kasumiInventoryCache = getgenv().KasumiInventoryCache
-    if type(kasumiInventoryCache) ~= "table" or type(kasumiInventoryCache.Materials) ~= "table" then
+    local soTanInventoryCache = getgenv().SoTanInventoryCache
+    if type(soTanInventoryCache) ~= "table" or type(soTanInventoryCache.Materials) ~= "table" then
         return 0
     end
 
-    kasumiInventoryCache = tonumber(kasumiInventoryCache.Materials[arg1])
-    if kasumiInventoryCache then
-        return kasumiInventoryCache
+    soTanInventoryCache = tonumber(soTanInventoryCache.Materials[arg1])
+    if soTanInventoryCache then
+        return soTanInventoryCache
     end
 
     return 0
@@ -66347,7 +66520,7 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
         local u24
         local _C26 = { nil }
         local r5, r6, r7, r12, r27
-        local r4 = up1.KasumiInventoryModules
+        local r4 = up1.SoTanInventoryModules
         local r3
         if type(r4) ~= "table" then
             r5 = game:GetService("ReplicatedStorage")
@@ -66356,7 +66529,7 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
             r4.Config = require(r7)
             r5 = require(r5.ItemReplicationService.KEYS)
             r4.Keys = r5
-            up1.KasumiInventoryModules = r4
+            up1.SoTanInventoryModules = r4
         end
 
         local r14 = r4.Service
@@ -66369,9 +66542,9 @@ Crypto_ReplicatedStorage_12141 = function(up1, cell2)
         local r19 = {}
         local r20 = {}
         local r22 = {}
-        r3 = up1.KasumiItemMetaCache
+        r3 = up1.SoTanItemMetaCache
         local r23 = r3 or {}
-        up1.KasumiItemMetaCache = r23
+        up1.SoTanItemMetaCache = r23
         u24 = 432860796
         r3 = function(arg1, arg2, arg3)
             local r16
@@ -66526,7 +66699,7 @@ Build_GetInventory = function(arg1)
     local r2
     local r1 = getgenv
     local r7 = r1()
-    local r9 = r7.KasumiInventoryCache
+    local r9 = r7.SoTanInventoryCache
     if not arg1 and type(r9) == "table" then
         r2 = r9.Items
         if type(r2) == "table" then
@@ -66556,7 +66729,7 @@ Build_GetInventory = function(arg1)
     _C10[1] = bit32.bxor(_C10[1], 1382571450 - 1021462760)
     r1, r2 = _pcall(r6)
     if r1 and type(r2) == "table" then
-        r7.KasumiInventoryCache = r2
+        r7.SoTanInventoryCache = r2
         return r2.Items
     end
 
@@ -68258,9 +68431,9 @@ fn18 = function(up1, up2, up3)
                 _pc = r3.Name ~= "ParagraphBody" and 13200034 or 13200010
             elseif _pc == 13200010 then
                 r10 = r3.Parent
-                r9 = r10:GetAttribute("KasumiParagraphText") or r3.Text
+                r9 = r10:GetAttribute("SoTanParagraphText") or r3.Text
                 r7 = r3.Parent
-                r7:SetAttribute("KasumiParagraphText", r9)
+                r7:SetAttribute("SoTanParagraphText", r9)
                 r6 = up2.fn15
                 r15 = r6(r9)
                 _pc = 13200020
@@ -68278,10 +68451,10 @@ fn18 = function(up1, up2, up3)
                 _pc = r3.Name ~= "Description" and 13200008 or 13200062
             elseif _pc == 13200062 then
                 r10 = r3
-                r9 = r10:GetAttribute("KasumiDescription") or r3.Text
+                r9 = r10:GetAttribute("SoTanDescription") or r3.Text
                 r7 = r3
                 r6 = r7.SetAttribute
-                r6(r7, "KasumiDescription", r9)
+                r6(r7, "SoTanDescription", r9)
                 r15 = up3(r9)
                 _pc = 13200020
             else
@@ -70238,7 +70411,7 @@ Crypto_Humanoid_11261 = function(__up)
                         r5 = 0.2
                         task.wait(r5)
                         _C15[1] = ""
-                        r12 = getgenv().KasumiRawNotice.Event
+                        r12 = getgenv().SoTanRawNotice.Event
                         r11 = r12.Connect
                         r13 = function(arg1)
                             local r3 = string.lower(arg1)
@@ -82982,7 +83155,29 @@ Helper_Blox_Fruit_16181 = function(up1, cell2)
             r6 = table.find
             r4 = r4 or {}
             if r6(r4, r5) then
-                return cell2[1]("🍎 Đã cất trái: " .. arg1 .. "\nĐộ hiếm: " .. r5, nil, "Sở Tân Điếu Hub • Trái đã cất")
+                local sess = getgenv().__SoTanWebhookSession
+                if type(sess) == "table" then
+                    sess.StoredFruits = (tonumber(sess.StoredFruits) or 0) + 1
+                end
+                local rarityColors = {
+                    Mythical = 15277667,
+                    Legendary = 15844367,
+                    Rare = 10181046,
+                    Uncommon = 3447003,
+                    Common = 9807270,
+                }
+                local pData = plr and plr:FindFirstChild("Data")
+                local curLv = (pData and pData:FindFirstChild("Level") and tostring(pData.Level.Value)) or "?"
+                local curBeli = (pData and pData:FindFirstChild("Beli") and tostring(pData.Beli.Value)) or "?"
+                local curFrags = (pData and pData:FindFirstChild("Fragments") and tostring(pData.Fragments.Value)) or "?"
+                local seaStr = World3 and "Sea 3" or (World2 and "Sea 2" or "Sea 1")
+                local fields = {
+                    { name = "🍎 Trái đã cất", value = "```" .. tostring(arg1) .. "```", inline = true },
+                    { name = "✨ Độ hiếm", value = "```" .. tostring(r5) .. "```", inline = true },
+                    { name = "👤 Tài khoản", value = "```Level: " .. curLv .. "\nBeli: " .. curBeli .. "\nFragments: " .. curFrags .. "```", inline = false },
+                    { name = "🌐 Server / Sea", value = "```" .. seaStr .. " (" .. tostring(game.PlaceId) .. ")\nJobId: " .. tostring(game.JobId) .. "```", inline = false },
+                }
+                return cell2[1](nil, fields, "🍎 Sở Tân Điếu Hub • Trái đã cất", rarityColors[r5] or 14065698)
             end
 
             return false
@@ -85410,9 +85605,9 @@ fn93 = function(up1)
     end
 end
 
-Helper_https_discord_gg_kasumi_16606 = function(up1, up2)
+Helper_https_discord_gg_sotan_16606 = function(up1, up2)
     return function()
-        setclipboard("https://discord.gg/kasumi")
+        setclipboard("https://discord.gg/TdgV9QxKx")
         up1:Notify({
             Title = "Thành Công",
             Text = up2("Đã chép link Discord!"),
@@ -86751,7 +86946,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[185] = {}
         _C[5][1] = getgenv()
         _C[7][1] = game.JobId
-        _C[5][1].KasumiHubRunning = _C[7][1]
+        _C[5][1].SoTanHubRunning = _C[7][1]
         while true do
             _C[5][1] = wait
             _C[5][1]()
@@ -86777,7 +86972,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[43][1] = _C[43][1](_C[44][1], "Players")
         _R[185].LocalPlayer = _C[43][1].LocalPlayer
         _C[7][1] = _R[185].LocalPlayer.Name .. ".json"
-        _R[185].v5 = "KasumiHub/save2/" .. _C[7][1]
+        _R[185].v5 = "Sở Tân Hub/save2/" .. _C[7][1]
         _C[5][1] = isfile
         _C[10][1] = _R[4]
         if _C[5][1] then
@@ -87014,7 +87209,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         end
         vim2 = _R[48]
         _C[5][1] = task.spawn
-        _C[5][1](Loader_Kasumi_Hub_kh_ng_b_m_c_p_6239(_C[7][1], _C[8][1]))
+        _C[5][1](Loader_SoTan_Hub_kh_ng_b_m_c_p_6239(_C[7][1], _C[8][1]))
         _C[8] = { _C[8][1] }
         _C[5][1] = plr.Team
         TeamSelf = _C[5][1]
@@ -88577,7 +88772,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         BringEnemy = _C[5][1]
         _C[5][1] = Build_Useskills
         Useskills = _C[5][1]
-        _C[5][1] = loadstring("local gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal native = gg.__namecall\nlocal old, isRealExecutor = native, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().KasumiOriginalNamecall then\n    getgenv().KasumiOriginalNamecall = old\nend\nlocal function aiming()\n    local aim = hookEnvironment.Mousepos\n    return aim and tostring(aim.X) ~= \"nan\"\n        and (((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or (_G.AimMethod and _G.AimTarget)) and aim or nil\nend\nlocal function handler(self, ...)\n    if getnamecallmethod() ~= \"FireServer\" then return old(self, ...) end\n    if select(\"#\", ...) == 1 and self.Name == \"RemoteEvent\" then\n        local aim, kind = aiming(), typeof((...))\n        if aim and kind == \"Vector3\" then\n            return old(self, aim.Position)\n        elseif aim and kind == \"CFrame\" then\n            return old(self, aim)\n        end\n    end\n    return old(self, ...)\nend\nlocal function put(value)\n    setreadonly(gg, false)\n    gg.__namecall = value\n    setreadonly(gg, true)\nend\nlocal function aimByMouse()\n    local mouse = require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Mouse\", 30))\n    local meta = getmetatable(mouse)\n    local index = hookEnvironment.KasumiMouseIndex or meta.__index\n    assert(type(index) == \"function\", \"bad mouse\")\n    local test\n    meta.__index = function(self, key)\n        if key == \"Hit\" then\n            local aim = test or aiming()\n            if aim then return aim end\n        elseif key == \"Target\" and aiming() then\n            -- Hỏi Target thì game ghi luôn Hit thật vào bảng, để nguyên là lần đọc Hit sau đó trượt mục tiêu.\n            local target = index(self, key)\n            rawset(self, \"Hit\", nil)\n            return target\n        end\n        return index(self, key)\n    end\n    test = CFrame.new(1, 2, 3)\n    rawset(mouse, \"Hit\", nil)\n    local hit = mouse.Hit\n    test = nil\n    if hit ~= CFrame.new(1, 2, 3) then\n        meta.__index = index\n        error(\"mouse not aimed\")\n    end\n    hookEnvironment.KasumiMouseIndex = index\nend\n-- Chạy ở luồng riêng: require làm luồng gọi nó mất quyền trên điện thoại.\nlocal function apart(run)\n    local done, ok, why\n    task.spawn(function()\n        ok, why = pcall(run)\n        done = true\n    end)\n    while not done do task.wait() end\n    return ok, why\nend\nlocal function canWait()\n    local probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() return coroutine.yield(1) end)\n    local thread = coroutine.create(function() return probe:Test() end)\n    local ok1, mid = coroutine.resume(thread)\n    local ok2, last = coroutine.resume(thread, 2)\n    assert(ok1 and mid == 1 and ok2 and last == 2)\n    local woke\n    probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() task.wait() return 3 end)\n    task.spawn(function() woke = probe:Test() end)\n    for _ = 1, 30 do\n        if woke then break end\n        task.wait()\n    end\n    assert(woke == 3)\nend\nlocal input = game:GetService(\"UserInputService\")\nif hookEnvironment.KasumiLazyHook == nil then\n    hookEnvironment.KasumiLazyHook = input.TouchEnabled and not input.KeyboardEnabled\nend\nlocal lazy = hookEnvironment.KasumiLazyHook\nif isRealExecutor and not lazy then\n    hookEnvironment.KasumiAimBy = \"hook\"\n    return put(handler)\nend\ntask.spawn(function()\n    local yields = apart(canWait)\n    hookEnvironment.KasumiHookYields = yields\n    if lazy or not yields then\n        local ok, why = apart(aimByMouse)\n        if ok then\n            hookEnvironment.KasumiAimBy = \"mouse\"\n            return\n        end\n        warn(\"[Sở Tân Điếu Hub] ngắm chiêu: \" .. tostring(why))\n    end\n    hookEnvironment.KasumiAimBy = \"hook\"\n    local hook = (isRealExecutor or not yields) and handler or newcclosure(handler)\n    local current = native\n    while true do\n        local want = (not lazy or aiming()) and hook or native\n        if want ~= current and gg.__namecall == current then\n            put(want)\n            current = want\n        end\n        if not lazy and current == hook then return end\n        task.wait(0.2)\n    end\nend)\n")
+        _C[5][1] = loadstring("local gg = getrawmetatable(game)\nlocal hookEnvironment = getgenv()\nlocal native = gg.__namecall\nlocal old, isRealExecutor = native, type(identifyexecutor)==\"function\" and tostring(identifyexecutor()):lower()==\"real\"\nif isRealExecutor then old=function(self, ...) return self[getnamecallmethod()](self, ...) end end\nif isRealExecutor or not getgenv().SoTanOriginalNamecall then\n    getgenv().SoTanOriginalNamecall = old\nend\nlocal function aiming()\n    local aim = hookEnvironment.Mousepos\n    return aim and tostring(aim.X) ~= \"nan\"\n        and (((_G.AutoFarmGeneral or _G.FarmTyrant or _G.AutoFarmNear) and (_G.FarmMastery_G or _G.FarmMastery_Dev)) or\n            _G.FarmBlazeEM or _G.Prehis_Skills or\n            _G.SeaBeast1 or _G.FishBoat or _G.PGB or _G.Leviathan1 or _G.AutoTrialRace or _G.Defeating or\n            _G.Auto_RaceV3 or (_G.AimMethod and _G.AimTarget)) and aim or nil\nend\nlocal function handler(self, ...)\n    if getnamecallmethod() ~= \"FireServer\" then return old(self, ...) end\n    if select(\"#\", ...) == 1 and self.Name == \"RemoteEvent\" then\n        local aim, kind = aiming(), typeof((...))\n        if aim and kind == \"Vector3\" then\n            return old(self, aim.Position)\n        elseif aim and kind == \"CFrame\" then\n            return old(self, aim)\n        end\n    end\n    return old(self, ...)\nend\nlocal function put(value)\n    setreadonly(gg, false)\n    gg.__namecall = value\n    setreadonly(gg, true)\nend\nlocal function aimByMouse()\n    local mouse = require(game:GetService(\"ReplicatedStorage\"):WaitForChild(\"Mouse\", 30))\n    local meta = getmetatable(mouse)\n    local index = hookEnvironment.SoTanMouseIndex or meta.__index\n    assert(type(index) == \"function\", \"bad mouse\")\n    local test\n    meta.__index = function(self, key)\n        if key == \"Hit\" then\n            local aim = test or aiming()\n            if aim then return aim end\n        elseif key == \"Target\" and aiming() then\n            -- Hỏi Target thì game ghi luôn Hit thật vào bảng, để nguyên là lần đọc Hit sau đó trượt mục tiêu.\n            local target = index(self, key)\n            rawset(self, \"Hit\", nil)\n            return target\n        end\n        return index(self, key)\n    end\n    test = CFrame.new(1, 2, 3)\n    rawset(mouse, \"Hit\", nil)\n    local hit = mouse.Hit\n    test = nil\n    if hit ~= CFrame.new(1, 2, 3) then\n        meta.__index = index\n        error(\"mouse not aimed\")\n    end\n    hookEnvironment.SoTanMouseIndex = index\nend\n-- Chạy ở luồng riêng: require làm luồng gọi nó mất quyền trên điện thoại.\nlocal function apart(run)\n    local done, ok, why\n    task.spawn(function()\n        ok, why = pcall(run)\n        done = true\n    end)\n    while not done do task.wait() end\n    return ok, why\nend\nlocal function canWait()\n    local probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() return coroutine.yield(1) end)\n    local thread = coroutine.create(function() return probe:Test() end)\n    local ok1, mid = coroutine.resume(thread)\n    local ok2, last = coroutine.resume(thread, 2)\n    assert(ok1 and mid == 1 and ok2 and last == 2)\n    local woke\n    probe = newproxy(true)\n    getmetatable(probe).__namecall = newcclosure(function() task.wait() return 3 end)\n    task.spawn(function() woke = probe:Test() end)\n    for _ = 1, 30 do\n        if woke then break end\n        task.wait()\n    end\n    assert(woke == 3)\nend\nlocal input = game:GetService(\"UserInputService\")\nif hookEnvironment.SoTanLazyHook == nil then\n    hookEnvironment.SoTanLazyHook = input.TouchEnabled and not input.KeyboardEnabled\nend\nlocal lazy = hookEnvironment.SoTanLazyHook\nif isRealExecutor and not lazy then\n    hookEnvironment.SoTanAimBy = \"hook\"\n    return put(handler)\nend\ntask.spawn(function()\n    local yields = apart(canWait)\n    hookEnvironment.SoTanHookYields = yields\n    if lazy or not yields then\n        local ok, why = apart(aimByMouse)\n        if ok then\n            hookEnvironment.SoTanAimBy = \"mouse\"\n            return\n        end\n        warn(\"[Sở Tân Điếu Hub] ngắm chiêu: \" .. tostring(why))\n    end\n    hookEnvironment.SoTanAimBy = \"hook\"\n    local hook = (isRealExecutor or not yields) and handler or newcclosure(handler)\n    local current = native\n    while true do\n        local want = (not lazy or aiming()) and hook or native\n        if want ~= current and gg.__namecall == current then\n            put(want)\n            current = want\n        end\n        if not lazy and current == hook then return end\n        task.wait(0.2)\n    end\nend)\n")
         _C[5][1]()
         _C[5][1] = Build_GetConnectionEnemies
         GetConnectionEnemies = _C[5][1]
@@ -88660,7 +88855,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[185].BindableEvent = Instance.new("BindableEvent")
         arg1 = bit32.bor(_C[5][1], 0)
         _C[5][1] = getgenv()
-        _C[5][1].KasumiRawNotice = _R[185].BindableEvent
+        _C[5][1].SoTanRawNotice = _R[185].BindableEvent
         _C[5][1] = _R[185].v21
         _C[5][1].Display = Display(_R[185])
         _C[198][1] = _R[4]
@@ -90375,13 +90570,16 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         end
 
         _C[7][1] = _C[7][1] .. ".json"
-        _R[47] = "KasumiHub/save2" .. "/" .. _C[7][1]
+        _R[47] = "Sở Tân Hub/save2" .. "/" .. _C[7][1]
         _C[5][1] = isfolder
         if _C[5][1] then
-            _C[5][1] = isfolder("KasumiHub/save2")
+            if not _C[5][1]("Sở Tân Hub") then
+                makefolder("Sở Tân Hub")
+            end
+            _C[5][1] = isfolder("Sở Tân Hub/save2")
             if not _C[5][1] then
                 _C[5][1] = makefolder
-                _C[5][1]("KasumiHub/save2")
+                _C[5][1]("Sở Tân Hub/save2")
             end
         end
 
@@ -90413,12 +90611,12 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             end
         end
 
-        _R[185].KasumiConfig = getgenv().KasumiConfig
-        _R[6] = _R[185].KasumiConfig
+        _R[185].SoTanConfig = getgenv().SoTanConfig
+        _R[6] = _R[185].SoTanConfig
         _C[5][1] = type(_R[6])
         if _C[5][1] == "table" then
             _C[5][1] = pairs
-            _R[14] = _R[185].KasumiConfig
+            _R[14] = _R[185].SoTanConfig
             _R[13], _R[14], _R[15] = _C[5][1](_R[14])
             for k, v in __tfor_prep(_R[13], _R[14], _R[15]) do
                 _R[13], _R[14] = k, v
@@ -90428,7 +90626,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             end
 
             _C[5][1] = getgenv()
-            _C[5][1].KasumiConfig = nil
+            _C[5][1].SoTanConfig = nil
             _C[5][1] = writefile
             if _C[5][1] then
                 _C[50][1] = _R[48]
@@ -90450,7 +90648,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[51][1] = {
             Name = "Sở Tân Điếu Hub",
             Subtitle = "Blox Fruits | 01/01 11h05",
-            Theme = "Ice",
+            Theme = "Gold",
             ToggleKey = Enum.KeyCode.LeftControl,
             Effects = false,
         }
@@ -90504,7 +90702,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[6] = _C[50][1]
         _C[5][1] = _R[6].Button
         _C[7][1] = { Name = "Copy Link Discord" }
-        _C[10][1] = Helper_https_discord_gg_kasumi_16606(_R[49], _R[227])
+        _C[10][1] = Helper_https_discord_gg_sotan_16606(_R[49], _R[227])
         _C[7][1].Callback = _C[10][1]
         _C[5][1](_R[6], _C[7][1])
         _C[50][1]:Section("Checking Farm")
@@ -91167,10 +91365,6 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[67] = _C[5][1](_C[68][1], _C[69][1])
         _C[69][1] = _R[49]
         _C[5][1] = _C[69][1].AddTab
-        _C[68][1] = _C[5][1](_C[69][1], { Name = "Priority", Icon = "≡" })
-        _R[49].PriorityTab = _C[68][1]
-        _C[69][1] = _R[49]
-        _C[5][1] = _C[69][1].AddTab
         _C[68][1] = _C[5][1](_C[69][1], { Name = "Auto Level 3000", Icon = "▧" })
         _R[49].SecretQuestTab = _C[68][1]
         _C[69][1] = _R[49]
@@ -91252,7 +91446,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1] = task.spawn
         _C[5][1](EnvCheck_Waiting_for_the_server_p_2456(_R[190], _R[158], _R[49]))
         _R[6] = {}
-        _C[8][1] = "KasumiHub/gacha_" .. plr.UserId .. ".json"
+        _C[8][1] = "Sở Tân Hub/gacha_" .. plr.UserId .. ".json"
         _R[6].File = _C[8][1]
         _C[8][1] = {}
         _R[6].Saved = _C[8][1]
@@ -91998,7 +92192,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1](_C[7][1])
         _R[185].HopHold = HopHold(_R[190])
         _R[185].ScanServer = ScanServer(_R[185])
-        _R[185].FindFile = "kasumi_hop_data/find.json"
+        _R[185].FindFile = "Sở Tân Hub/hop_data/find.json"
         _R[185].StopFind = StopFind(_R[185])
         _R[185].FindEvent = FindEvent({ _R[185] }, { _R[49] }, { _R[227] }, _R[189])
         _C[5][1] = task.spawn
@@ -95136,7 +95330,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1](_C[80][1], _R[185].v274)
         _C[5][1] = Instance.new
         _C[7][1] = _C[5][1]("ScreenGui")
-        _C[7][1].Name = "KasumiPvPAimCircle"
+        _C[7][1].Name = "SoTanPvPAimCircle"
         _C[7][1].IgnoreGuiInset = true
         _C[10][1] = false
         _C[7][1].ResetOnSpawn = _C[10][1]
@@ -95932,7 +96126,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
                 _C[5][1] = _C[5][1](game)
                 _C[7][1] = _C[5][1].__namecall
                 _C[10][1] = getgenv()
-                _C[10][1] = _C[10][1].KasumiOriginalNamecall
+                _C[10][1] = _C[10][1].SoTanOriginalNamecall
                 if _C[7][1] == _C[10][1] then
                     setreadonly(_C[5][1], false)
                     _C[10][1] = _G.SlapDodgeState.SavedNamecall
@@ -96781,7 +96975,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             _C[5][1] = _R[92].AddParagraph
             _C[93][1] = { Title = "CDK Status", Text = "Đang kiểm tra..." }
             _C[91][1] = _C[5][1](_R[92], _C[93][1])
-            _C[7][1] = Helper_KasumiParagraphText_8830(_R[158])
+            _C[7][1] = Helper_SoTanParagraphText_8830(_R[158])
             _C[10][1] = bit32.bor(256197545 + 4171101936, 0)
             _C[10][1] = bit32.bxor(256197545 + 133320484, _C[10][1])
             _C[20][1] = _C[10][1]
@@ -98883,7 +99077,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             Description = "Server không có hang mở được thì tự đổi server để tìm (cần bật Auto Lair)",
             Default = false,
             Flag = "AutoLairHop",
-            Callback = EnvCheck_kasumi_hop_data_lair_hop_2780,
+            Callback = EnvCheck_sotan_hop_data_lair_hop_2780,
         }
         _C[5][1] = 324398997
         _R[13], _R[14] = _R[11](324398997, "Toggle", _C[16][1])
@@ -100055,12 +100249,12 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
 
                         _cap37.MoonBound = true
                         local RunService = game:GetService("RunService")
-                        RunService:BindToRenderStep("KasumiMoon", Enum.RenderPriority.Camera.Value + 1, function()
+                        RunService:BindToRenderStep("SoTanMoon", Enum.RenderPriority.Camera.Value + 1, function()
                             local F = _cap37
                             local n = RunService
                             if tick()>F.MoonUntil then
                                 F.MoonBound=nil
-                                n:UnbindFromRenderStep("KasumiMoon")
+                                n:UnbindFromRenderStep("SoTanMoon")
                                 return
                             end
 
@@ -103202,12 +103396,6 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         end
 
         _C[42][1] = bit32.bor(0 - 3820619156, 0)
-        _C[7][1] = Crypto_Tyrant_4757(_R[190], _R[49], _R[11], _R[227], { _R[185] }, { _R[158] })
-        _C[10][1] = bit32.bxor(0, 74578897)
-        _C[10][1] = bit32.bxor(_C[42][1], _C[10][1])
-        _R[185].BuildPriorityTab = _C[7][1]
-        _C[5][1] = _R[185].BuildPriorityTab
-        _C[5][1]()
         _R[119] = _R[49]
         _C[5][1] = _R[119].AddTab
         _R[120] = { Name = "Settings", Icon = "⚙" }
@@ -103234,7 +103422,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1].Callback = _C[10][1]
         _R[118]:Button(_C[5][1])
         _C[5][1] = { Name = "Reset Config", Desc = "Xóa toàn bộ cài đặt đã lưu trước đó" }
-        _C[10][1] = EnvCheck_KasumiHub_save2_10006(_R[49], _R[227])
+        _C[10][1] = EnvCheck_SoTanHub_save2_10006(_R[49], _R[227])
         _C[5][1].Callback = _C[10][1]
         _R[118]:Button(_C[5][1])
         _R[118]:Section("Teleports & Misc")
@@ -103607,323 +103795,438 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1] = _R[119].AddTab
         _R[120] = { Name = "Discord Webhook", Icon = "♢" }
         _R[118] = _C[5][1](_R[119], _R[120])
-        _R[118]:Section("Webhook settings")
-        _R[185].Textbox2 = _R[118].Textbox
-        _C[5][1] = cell3[1]
-        _C[16][1] = {
+
+        local _genvWh = getgenv()
+        if type(_genvWh.__SoTanWebhookSession) ~= "table" then
+            local _initData = plr and plr:FindFirstChild("Data")
+            _genvWh.__SoTanWebhookSession = {
+                StartTime = os.time(),
+                StartLevel = (_initData and _initData:FindFirstChild("Level") and tonumber(_initData.Level.Value)) or 0,
+                StartBeli = (_initData and _initData:FindFirstChild("Beli") and tonumber(_initData.Beli.Value)) or 0,
+                StartFrags = (_initData and _initData:FindFirstChild("Fragments") and tonumber(_initData.Fragments.Value)) or 0,
+                StoredFruits = 0,
+            }
+        end
+        local _defaultWhUrl = "https://discord.com/api/webhooks/1588502042589270056/uRAcCngqRXNzcQQWUbfvOdBYq2w45B79wEQUSmmZfD5Ab7Xu2wSVOBUYUOoO4zPw_wCV"
+        if type(_G.DiscordWebhookURL) ~= "string" or _G.DiscordWebhookURL == "" then
+            _G.DiscordWebhookURL = _defaultWhUrl
+        end
+        local _whSender = Http_SoTan_Hub_6707({ game:GetService("HttpService") })
+        _C[69][1] = _whSender
+
+        _R[118]:Section("Kết nối & Tuỳ chỉnh Webhook")
+        _R[118]:Textbox({
             Text = "Webhook URL",
-            Description = "Dán URL webhook Discord",
-            Default = "",
+            Description = "URL webhook Discord thu thập Server / Event / Báo cáo",
+            Default = _G.DiscordWebhookURL or _defaultWhUrl,
             Placeholder = "https://discord.com/api/webhooks/...",
             Flag = "discord_webhook_url",
-        }
-        _C[10][1] = fn_11944
-        _C[16][1].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _R[13], _R[14] = _R[11](324398997, "Textbox", _C[16][1])
-        _R[185].v637 = _R[14]
-        _C[5][1] = _R[185].Textbox2
-        _C[5][1](_R[118], _R[185].v637)
-        _R[185].Dropdown37 = _R[118].Dropdown
-        _C[7][1] = {
+            Callback = fn_11944,
+        })
+        _R[118]:Dropdown({
             Text = "Chế độ ping Discord",
             Options = { "Không ping", "Discord ID", "Everyone" },
             Default = "Không ping",
             Flag = "discord_ping_mode",
             Callback = fn_7375,
-        }
-        _C[5][1] = 324398997
-        _C[16][1] = _C[7][1]
-        _R[13], _R[14] = _R[11](324398997, "Dropdown", _C[16][1])
-        _R[185].v638 = _R[14]
-        _C[5][1] = _R[185].Dropdown37
-        _C[5][1](_R[118], _R[185].v638)
-        _C[10][1] = __imul32(343602795, arg1)
-        _C[7][1] = 3857637130 + _C[10][1]
-        _C[12][1] = bit32.bor(_C[12][1], 0)
-        _C[10][1] = __imul32(343602794, _C[12][1])
-        _C[10][1] += (__imul32(343602794, bit32.bxor(_C[12][1], arg1)) + __imul32(3607761708, bit32.bor(arg1, _C[12][1])))
-        _C[7][1] += _C[10][1]
-        arg1 = bit32.bor(_C[7][1], 0)
-        _R[185].Textbox3 = _R[118].Textbox
-        _R[15] = {
+        })
+        _R[118]:Textbox({
             Text = "Discord User ID",
             Description = "Chỉ nhập ID dạng số khi chọn Discord ID",
             Default = "",
             Placeholder = "ID người nhận",
             Flag = "discord_ping_id",
-        }
-        _C[10][1] = fn_10244
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, "Textbox", _R[15])
-        _R[185].v639 = _R[13]
-        _C[5][1] = _R[185].Textbox3
-        _C[5][1](_R[118], _R[185].v639)
-        _C[69][1] = Http_Kasumi_Hub_6707({ _R[48] })
+            Callback = fn_10244,
+        })
+        _R[118]:Dropdown({
+            Text = "Màu viền Embed",
+            Description = "Mặc định dùng màu Vàng Sở Tân Điếu",
+            Options = { "Vàng Sở Tân (Mặc định)", "Vàng đậm", "Vàng nhạt", "Xanh lá", "Xanh dương", "Đỏ cảnh báo" },
+            Default = "Vàng Sở Tân (Mặc định)",
+            Flag = "discord_embed_color",
+            Callback = function(val)
+                _G.SoTanWebhookColor = val
+            end,
+        })
+        _R[118]:Toggle({
+            Text = "Ẩn tên tài khoản (Spoilers)",
+            Description = "Che tên tài khoản trong Discord Embed để bảo mật khi chia sẻ ảnh",
+            Default = true,
+            Flag = "discord_hide_name",
+            Callback = function(val)
+                _G.SoTanWebhookHideName = val
+            end,
+        })
+        _G.SoTanWebhookHideName = true
+        _R[118]:Toggle({
+            Text = "Kèm lệnh Join Server nhanh",
+            Description = "Tự thêm lệnh TeleportToPlaceInstance vào báo cáo & cảnh báo",
+            Default = true,
+            Flag = "discord_include_join",
+            Callback = function(val)
+                _G.SoTanWebhookIncludeJoin = val
+            end,
+        })
+        _G.SoTanWebhookIncludeJoin = true
+        _R[118]:Button({
+            Name = "Test Webhook (Kiểm tra kết nối)",
+            Desc = "Gửi tin nhắn thử nghiệm tới Discord và đo độ trễ phản hồi",
+            Callback = function()
+                task.spawn(function()
+                    local ok, msg = _whSender(
+                        "✅ Kết nối Webhook **Sở Tân Điếu Hub** hoạt động ổn định trên Arceus X / Executor!",
+                        nil,
+                        "✨ Sở Tân Điếu Hub • Test Webhook",
+                        14065698
+                    )
+                    if ok then
+                        _R[49]:Notify({
+                            Title = "Webhook Thành Công",
+                            Text = tostring(msg),
+                            Duration = 5,
+                        })
+                    else
+                        _R[49]:Notify({
+                            Title = "Webhook Thất Bại",
+                            Text = tostring(msg),
+                            Duration = 6,
+                        })
+                    end
+                end)
+            end,
+        })
+        _R[118]:Button({
+            Name = "Sao chép lệnh Join Server hiện tại",
+            Desc = "Copy script TeleportToPlaceInstance để dán vào executor hoặc gửi bạn bè",
+            Callback = function()
+                local joinCode = 'game:GetService("TeleportService"):TeleportToPlaceInstance(' .. tostring(game.PlaceId) .. ', "' .. tostring(game.JobId) .. '", game.Players.LocalPlayer)'
+                if type(setclipboard) == "function" then
+                    pcall(setclipboard, joinCode)
+                    _R[49]:Notify({
+                        Title = "Đã Sao Chép",
+                        Text = "Đã copy lệnh Join Server (JobID) vào clipboard!",
+                        Duration = 4,
+                    })
+                else
+                    _R[49]:Notify({
+                        Title = "Thông báo",
+                        Text = "Executor không hỗ trợ setclipboard.",
+                        Duration = 4,
+                    })
+                end
+            end,
+        })
+
+
         _C[81][1] = Helper_Blox_Fruit_16181(_R[63], _C[69])
         _R[185].fn123 = fn123(_R[184])
         _R[92] = Crypto_Data_4226(_R[46], _R[63], _R[185], _C[69])
         _C[93][1] = 0
-        _R[118]:Section("Account reports")
-        _R[185].Toggle217 = _R[118].Toggle
-        _R[15] = { Text = "Account Profile Alert" }
-        _C[5][1] = bit32.band(1228384639, arg1)
-        _R[15].Description = "Gửi báo cáo tài khoản mỗi 5 phút"
-        _R[15].Default = false
-        _R[15].Flag = "discord_notice_profile"
-        _C[10][1] = function(arg1)
-            local r998 = _G
-            r998.WebhookProfile = arg1
-            if arg1 then
-                _C[93][1] = 0
-            end
-        end
 
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, "Toggle", _R[15])
-        _R[185].v641 = _R[13]
-        _C[5][1] = _R[185].Toggle217
-        _C[5][1](_R[118], _R[185].v641)
-        _C[5][1] = { Name = "Gửi báo cáo tài khoản ngay", Desc = "Kiểm tra thông tin và giao diện báo cáo" }
-        _C[10][1] = Loader_B_o_c_o_t_i_kho_n_5645(_R[92], _R[49], _R[227])
-        _C[5][1].Callback = _C[10][1]
-        _R[118]:Button(_C[5][1])
-        _R[185].Toggle218 = _R[118].Toggle
-        _R[15] = {
+        _R[118]:Section("Báo cáo tài khoản & Cày cấp")
+        _R[118]:Toggle({
+            Text = "Account Profile Alert",
+            Description = "Tự động gửi báo cáo tài khoản định kỳ (Level, Beli, Fragments, Kho, Tiến độ)",
+            Default = false,
+            Flag = "discord_notice_profile",
+            Callback = function(arg1)
+                _G.WebhookProfile = arg1
+                if arg1 then
+                    _C[93][1] = 0
+                end
+            end,
+        })
+        _R[118]:Slider({
+            Text = "Chu kỳ báo cáo tài khoản (phút)",
+            Description = "Khoảng thời gian tự gửi Account Profile Alert (1–60 phút)",
+            Min = 1,
+            Max = 60,
+            Default = 5,
+            Flag = "discord_profile_interval",
+            Callback = function(val)
+                _G.SoTanWebhookInterval = math.clamp(tonumber(val) or 5, 1, 60)
+            end,
+        })
+        _G.SoTanWebhookInterval = 5
+        _R[118]:Button({
+            Name = "Gửi báo cáo tài khoản ngay",
+            Desc = "Kiểm tra thông tin và gửi báo cáo tài khoản đầy đủ tới Discord",
+            Callback = Loader_B_o_c_o_t_i_kho_n_5645(_R[92], _R[49], _R[227]),
+        })
+        _R[118]:Toggle({
+            Text = "Báo đạt mốc Level (Milestone)",
+            Description = "Gửi Discord kèm tốc độ level/giờ mỗi khi tăng đủ số Level cài đặt",
+            Default = false,
+            Flag = "discord_notice_level_milestone",
+            Callback = function(val)
+                _G.WebhookLevelMilestone = val
+                if val then
+                    local d = plr and plr:FindFirstChild("Data")
+                    local lv = (d and d:FindFirstChild("Level") and tonumber(d.Level.Value)) or 0
+                    _R[185].LastMilestoneLevel = lv
+                end
+            end,
+        })
+        _R[118]:Slider({
+            Text = "Mốc thông báo Level (+Level)",
+            Description = "Cứ tăng thêm số Level này sẽ gửi 1 thông báo (10–500)",
+            Min = 10,
+            Max = 500,
+            Default = 100,
+            Flag = "discord_level_step",
+            Callback = function(val)
+                _G.WebhookLevelStep = math.clamp(math.floor(tonumber(val) or 100), 10, 500)
+            end,
+        })
+        _G.WebhookLevelStep = 100
+        _R[118]:Toggle({
             Text = "Stored Fruit Alert",
-            Description = "Báo khi Auto Store Fruits cất trái thành công",
+            Description = "Báo khi Auto Store Fruits cất trái thành công (kèm màu độ hiếm)",
             Default = false,
             Flag = "discord_notice_stored_fruit",
-        }
-        _C[10][1] = fn_12892
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, "Toggle", _R[15])
-        _R[185].v642 = _R[13]
-        _C[5][1] = _R[185].Toggle218
-        _C[5][1](_R[118], _R[185].v642)
-        _R[185].Dropdown38 = _R[118].Dropdown
-        _C[7][1] = "Dropdown"
-        _C[10][1] = {
+            Callback = fn_12892,
+        })
+        _R[118]:Dropdown({
             Text = "Rarity trái cần thông báo",
             Options = { "Common", "Uncommon", "Rare", "Legendary", "Mythical" },
             MultiSelect = true,
-        }
-        _C[16][1] = "Legendary"
-        _C[17][1] = "Mythical"
-        _C[10][1].Default = { "Common", "Uncommon", "Rare", _C[16][1], _C[17][1] }
-        _C[10][1].Flag = "discord_fruit_rarities"
-        _C[10][1].Callback = fn_13493
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, _C[7][1], _C[10][1])
-        _R[185].v643 = _R[13]
-        _C[5][1] = _R[185].Dropdown38
-        _C[5][1](_R[118], _R[185].v643)
-        _C[5][1] = task.spawn
-        _C[5][1](Loader_Webhook_B_o_c_o_t_i_kho_4688(_C[93], _R[92]))
-        _R[118]:Section("Event alerts")
-        _R[185].Toggle219 = _R[118].Toggle
-        _R[14] = "Toggle"
-        _R[15] = {
+            Default = { "Common", "Uncommon", "Rare", "Legendary", "Mythical" },
+            Flag = "discord_fruit_rarities",
+            Callback = fn_13493,
+        })
+        _R[118]:Toggle({
+            Text = "Báo khi Random Trái (Gacha)",
+            Description = "Gửi kết quả mỗi khi Auto Random Trái quay thành công",
+            Default = false,
+            Flag = "discord_notice_gacha",
+            Callback = function(val)
+                _G.WebhookGacha = val
+            end,
+        })
+        task.spawn(Loader_Webhook_B_o_c_o_t_i_kho_4688(_C[93], _R[92]))
+
+        _R[118]:Section("Cảnh báo Đảo, Trăng, Trái cây & Boss")
+        _R[118]:Toggle({
             Text = "Prehistoric Island Alert",
             Description = "Gửi Discord khi Prehistoric Island xuất hiện",
             Default = false,
             Flag = "discord_notice_prehistoric",
-        }
-        _C[10][1] = fn_13962
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, _R[14], _R[15])
-        _R[185].v644 = _R[13]
-        _C[5][1] = _R[185].Toggle219
-        _C[5][1](_R[118], _R[185].v644)
-        _R[185].Toggle220 = _R[118].Toggle
-        _R[14] = "Toggle"
-        _R[15] = {
+            Callback = fn_13962,
+        })
+        _R[118]:Toggle({
             Text = "Frozen Dimension Alert",
             Description = "Gửi Discord khi Frozen Dimension xuất hiện",
             Default = false,
             Flag = "discord_notice_frozen",
-        }
-        _C[10][1] = fn_14802
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, _R[14], _R[15])
-        _R[185].v645 = _R[13]
-        _C[5][1] = _R[185].Toggle220
-        _C[5][1](_R[118], _R[185].v645)
-        _R[185].Toggle221 = _R[118].Toggle
-        _R[15] = {
+            Callback = fn_14802,
+        })
+        _R[118]:Toggle({
             Text = "Mirage Island Alert",
             Description = "Gửi Discord khi Mirage Island xuất hiện",
             Default = false,
             Flag = "discord_notice_mirage",
-        }
-        _C[10][1] = fn_2224
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, "Toggle", _R[15])
-        _R[185].v646 = _R[13]
-        _C[5][1] = _R[185].Toggle221
-        _C[5][1](_R[118], _R[185].v646)
-        _R[185].Toggle222 = _R[118].Toggle
-        _R[15] = {
+            Callback = fn_2224,
+        })
+        _R[118]:Toggle({
+            Text = "Kitsune Island Alert",
+            Description = "Gửi Discord kèm JobID & lệnh Join khi Kitsune Island xuất hiện",
+            Default = false,
+            Flag = "discord_notice_kitsune",
+            Callback = function(val)
+                _G.WebhookKitsune = val
+            end,
+        })
+        _R[118]:Toggle({
+            Text = "Full Moon Alert (Trăng Tròn 100%)",
+            Description = "Gửi Discord khi xuất hiện Trăng Tròn 100% (hữu ích săn Tộc V3/V4 & Đảo)",
+            Default = false,
+            Flag = "discord_notice_fullmoon",
+            Callback = function(val)
+                _G.WebhookFullMoon = val
+            end,
+        })
+        _R[118]:Toggle({
+            Text = "Fruit Spawn Alert (Trái rơi ngoài map)",
+            Description = "Gửi Discord kèm tên trái & tọa độ khi có trái ác quỷ xuất hiện trong server",
+            Default = false,
+            Flag = "discord_notice_fruit_spawn",
+            Callback = function(val)
+                _G.WebhookFruitSpawn = val
+            end,
+        })
+        _R[118]:Toggle({
+            Text = "Boss & Leviathan Alert",
+            Description = "Báo khi Dough King, Cake Prince, Rip Indra, Soul Reaper, Darkbeard, Leviathan, Tyrant xuất hiện",
+            Default = false,
+            Flag = "discord_notice_boss",
+            Callback = function(val)
+                _G.WebhookBoss = val
+            end,
+        })
+        _R[118]:Toggle({
             Text = "Spy Ready Alert",
             Description = "Báo khi Spy hết cooldown để tiếp tục săn Leviathan",
             Default = false,
             Flag = "discord_notice_spy",
+            Callback = fn_10234,
+        })
+
+        _R[185].t67 = {}
+        _R[185].LastMilestoneLevel = nil
+        _R[185].SeenSpawnedFruits = {}
+        _R[185].SeenBosses = {}
+        _R[185].FullMoonAlerted = false
+
+        local _capWhState = _R[185]
+        local _watchTargets = {
+            { key = "prehistoric", flag = "WebhookPrehistoric", parentKind = "map", instName = "PrehistoricIsland", msg = "🏝️ Prehistoric Island đã xuất hiện!", title = "🏝️ Sở Tân Điếu Hub • Prehistoric Island", color = 15105570 },
+            { key = "frozen", flag = "WebhookFrozen", parentKind = "loc", instName = "Frozen Dimension", msg = "❄️ Frozen Dimension đã xuất hiện!", title = "❄️ Sở Tân Điếu Hub • Frozen Dimension", color = 3447003 },
+            { key = "mirage", flag = "WebhookMirage", parentKind = "map", instName = "MysticIsland", msg = "🌙 Mirage Island đã xuất hiện!", title = "🌙 Sở Tân Điếu Hub • Mirage Island", color = 10181046 },
+            { key = "kitsune", flag = "WebhookKitsune", parentKind = "map", instName = "KitsuneIsland", msg = "🦊 Kitsune Island đã xuất hiện!", title = "🦊 Sở Tân Điếu Hub • Kitsune Island", color = 15844367 },
         }
-        _C[10][1] = fn_10234
-        _R[15].Callback = _C[10][1]
-        _C[5][1] = 324398997
-        _C[12][1] = _R[11]
-        _C[12][1], _R[13] = _C[12][1](324398997, "Toggle", _R[15])
-        _R[185].v647 = _R[13]
-        _C[5][1] = _R[185].Toggle222
-        _C[5][1](_R[118], _R[185].v647)
-        _C[7][1] = {}
-        _R[185].t67 = _C[7][1]
-        _C[5][1] = task.spawn
-        local _cap1 = _R[185]
-        _C[5][1](function()
-            local r5, r7
-            while true do
-                if not task.wait(1) then
-                    break
-                end
+        local _trackedBosses = {
+            "rip_indra True Form",
+            "Dough King",
+            "Cake Prince",
+            "Soul Reaper",
+            "Darkbeard",
+            "Leviathan",
+            "Tyrant of the Skies",
+            "Cursed Captain",
+            "Saber Expert",
+        }
 
-                r5 = pcall
-                r5(function()
-                    local _tfor_fn, _tfor_st, _tfor_var = {}, {}, {}
-                    local r3 = workspace
-                    local r5 = r3:FindFirstChild("Map")
-                    local r8 = workspace
-                    local r7 = r8:FindFirstChild("_WorldOrigin")
-                    local r2 = r7
-                    if r2 then
-                        r8 = r2
-                        r7 = r8:FindFirstChild("Locations")
-                        r2 = r7
-                    end
+        task.spawn(function()
+            local _tickN = 0
+            while task.wait(1.5) do
+                _tickN = _tickN + 1
+                pcall(function()
+                    local mapFolder = workspace:FindFirstChild("Map")
+                    local worldOrigin = workspace:FindFirstChild("_WorldOrigin")
+                    local locFolder = worldOrigin and worldOrigin:FindFirstChild("Locations") or nil
 
-                    local r11 = {}
-                    local r13 = {}
-                    local r4 = _G.WebhookPrehistoric
-                    if r5 then
-                        r8 = r5
-                        r7 = r8:FindFirstChild("PrehistoricIsland")
-                    else
-                        r7 = r5
-                    end
-
-                    r13[1] = "prehistoric"
-                    r13[2] = r4
-                    r13[3] = r7
-                    r13[4] = "🏝️ Prehistoric Island đã xuất hiện."
-                    local r15 = {}
-                    r4 = _G.WebhookFrozen
-                    if r2 then
-                        r8 = r2
-                        r7 = r8:FindFirstChild("Frozen Dimension")
-                        r2 = r7
-                    end
-
-                    r15[1] = "frozen"
-                    r3 = 2
-                    r15[r3] = r4
-                    r15[3] = r2
-                    r15[4] = "❄️ Frozen Dimension đã xuất hiện."
-                    r8 = {}
-                    local r9 = _G.WebhookMirage
-                    if r5 then
-                        r3 = r5
-                        r2 = r3:FindFirstChild("MysticIsland")
-                        r5 = r2
-                    end
-
-                    r8[1] = "mirage"
-                    r8[2] = r9
-                    r2 = 3
-                    r8[r2] = r5
-                    r8[4] = "🌙 Mirage Island đã xuất hiện."
-                    r11[1] = r13
-                    r11[2] = r15
-                    r11[3] = r8
-                    r2, r3, r4 = ipairs(r11)
-                    _tfor_fn[1], _tfor_st[1], _tfor_var[1] = __tfor_prep(r2, r3, r4)
-                    local _pc = 22900043
-                    while _pc do
-                        if _pc == 22900043 then
-                            local k, v = _tfor_fn[1](_tfor_st[1], _tfor_var[1])
-                            _tfor_var[1] = k
-                            if _tfor_var[1] ~= nil then
-                                r2, r3 = k, v
-                                _pc = 22900079
-                            else
-                                break
+                    -- 1) Đảo / Sự kiện lớn (Prehistoric, Frozen, Mirage, Kitsune)
+                    for _, entry in ipairs(_watchTargets) do
+                        local container = (entry.parentKind == "map") and mapFolder or locFolder
+                        local inst = container and container:FindFirstChild(entry.instName) or nil
+                        if inst then
+                            if not _capWhState.t67[entry.key] then
+                                _capWhState.t67[entry.key] = true
+                                if _G[entry.flag] then
+                                    task.spawn(_whSender, entry.msg, nil, entry.title, entry.color)
+                                end
                             end
-                        elseif _pc == 22900021 then
-                            r8 = _cap1.t67
-                            r9 = r3[1]
-                            r11 = true
-                            r8[r9] = r11
-                            _pc = r3[2] and 22900072 or 22900043
-                        elseif _pc == 22900032 then
-                            _pc = _cap1.t67[r3[1]] and 22900077 or 22900021
-                        elseif _pc == 22900036 then
-                            r8 = false
-                            r5[r7] = r8
-                            local k, v = _tfor_fn[1](_tfor_st[1], _tfor_var[1])
-                            _tfor_var[1] = k
-                            if _tfor_var[1] ~= nil then
-                                r2, r3 = k, v
-                                _pc = 22900079
-                            else
-                                break
-                            end
-                        elseif _pc == 22900040 then
-                            _pc = r3[3] and 22900043 or 22900054
-                        elseif _pc == 22900054 then
-                            r5 = _cap1.t67
-                            r7 = r3[1]
-                            _pc = 22900036
-                        elseif _pc == 22900072 then
-                            r8 = _C[69][1]
-                            r9 = r3[4]
-                            r8(r9)
-                            local k, v = _tfor_fn[1](_tfor_st[1], _tfor_var[1])
-                            _tfor_var[1] = k
-                            if _tfor_var[1] ~= nil then
-                                r2, r3 = k, v
-                                _pc = 22900079
-                            else
-                                break
-                            end
-                        elseif _pc == 22900077 then
-                            _pc = r3[3] and 22900043 or 22900099
-                        elseif _pc == 22900079 then
-                            _pc = r3[3] and 22900032 or 22900040
-                        elseif _pc == 22900099 then
-                            r5 = _cap1.t67
-                            r7 = r3[1]
-                            _pc = 22900036
                         else
-                            break
+                            _capWhState.t67[entry.key] = false
+                        end
+                    end
+
+                    -- 2) Trăng Tròn 100% (Full Moon)
+                    if _G.WebhookFullMoon and type(Getmoon) == "function" then
+                        local moonPhase = Getmoon()
+                        if moonPhase == "100%" then
+                            if not _capWhState.FullMoonAlerted then
+                                _capWhState.FullMoonAlerted = true
+                                task.spawn(_whSender, "🌕 Trăng Tròn 100% (Full Moon) đang xuất hiện trong server!", nil, "🌕 Sở Tân Điếu Hub • Full Moon Alert", 16309368)
+                            end
+                        elseif moonPhase ~= "75%" and moonPhase ~= "75% (Trăng Tàn)" then
+                            _capWhState.FullMoonAlerted = false
+                        end
+                    end
+
+                    -- 3) Level Milestone (mỗi 3 nhịp ~ 4.5s kiểm tra nhẹ)
+                    if _G.WebhookLevelMilestone and (_tickN % 3 == 0) then
+                        local pData = plr and plr:FindFirstChild("Data")
+                        local lvObj = pData and pData:FindFirstChild("Level")
+                        if lvObj then
+                            local curLv = tonumber(lvObj.Value) or 0
+                            local step = math.clamp(math.floor(tonumber(_G.WebhookLevelStep) or 100), 10, 500)
+                            if type(_capWhState.LastMilestoneLevel) ~= "number" then
+                                _capWhState.LastMilestoneLevel = curLv
+                            elseif curLv >= _capWhState.LastMilestoneLevel + step then
+                                local fromLv = _capWhState.LastMilestoneLevel
+                                _capWhState.LastMilestoneLevel = curLv
+                                local sess = _genvWh.__SoTanWebhookSession
+                                local elapsed = (type(sess) == "table" and math.max(1, os.time() - (tonumber(sess.StartTime) or os.time()))) or 1
+                                local totalGain = (type(sess) == "table") and (curLv - (tonumber(sess.StartLevel) or curLv)) or (curLv - fromLv)
+                                local lvHr = math.floor((math.max(0, totalGain) / elapsed) * 3600)
+                                local curBeli = (pData:FindFirstChild("Beli") and tostring(pData.Beli.Value)) or "?"
+                                local curFrags = (pData:FindFirstChild("Fragments") and tostring(pData.Fragments.Value)) or "?"
+                                local fields = {
+                                    { name = "📈 Tiến độ Level", value = "```" .. tostring(fromLv) .. " → " .. tostring(curLv) .. " (+" .. tostring(curLv - fromLv) .. ")```", inline = true },
+                                    { name = "⚡ Tốc độ cày", value = "```~" .. tostring(lvHr) .. " Level/giờ```", inline = true },
+                                    { name = "💰 Tài nguyên hiện tại", value = "```Beli: " .. curBeli .. "\nFragments: " .. curFrags .. "```", inline = true },
+                                }
+                                task.spawn(_whSender, nil, fields, "📈 Sở Tân Điếu Hub • Đạt mốc Level " .. tostring(curLv), 14065698)
+                            elseif curLv < _capWhState.LastMilestoneLevel then
+                                _capWhState.LastMilestoneLevel = curLv
+                            end
+                        end
+                    end
+
+                    -- 4) Trái ác quỷ xuất hiện ngoài map (mỗi 2 nhịp ~ 3s)
+                    if _G.WebhookFruitSpawn and (_tickN % 2 == 0) then
+                        local seen = _capWhState.SeenSpawnedFruits
+                        for inst, _ in pairs(seen) do
+                            if not inst or not inst.Parent then
+                                seen[inst] = nil
+                            end
+                        end
+                        for _, child in ipairs(workspace:GetChildren()) do
+                            if child:IsA("Tool") and not seen[child] then
+                                local origName = tostring(child:GetAttribute("OriginalName") or child.Name)
+                                if string.find(origName, "Fruit", 1, true) or (child:FindFirstChild("Handle") and string.find(child.Name, "Fruit", 1, true)) then
+                                    seen[child] = true
+                                    local posText = "Không rõ"
+                                    pcall(function()
+                                        local part = child:FindFirstChild("Handle") or child:FindFirstChildWhichIsA("BasePart")
+                                        if part then
+                                            local pos = part.Position
+                                            local root = plr and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+                                            local dist = root and math.floor((pos - root.Position).Magnitude) or nil
+                                            posText = string.format("(%d, %d, %d)", math.floor(pos.X), math.floor(pos.Y), math.floor(pos.Z))
+                                            if dist then
+                                                posText = posText .. " • Cách bạn " .. tostring(dist) .. "m"
+                                            end
+                                        end
+                                    end)
+                                    local fields = {
+                                        { name = "🍎 Tên trái", value = "```" .. origName .. "```", inline = true },
+                                        { name = "📍 Vị trí", value = "```" .. posText .. "```", inline = true },
+                                    }
+                                    task.spawn(_whSender, nil, fields, "🍎 Sở Tân Điếu Hub • Fruit Spawn Alert", 15277667)
+                                end
+                            end
+                        end
+                    end
+
+                    -- 5) Boss & Leviathan Spawn Alert (mỗi 2 nhịp ~ 3s)
+                    if _G.WebhookBoss and (_tickN % 2 == 0) then
+                        local enemies = workspace:FindFirstChild("Enemies")
+                        local repStore = game:GetService("ReplicatedStorage")
+                        local seenBosses = _capWhState.SeenBosses
+                        for _, bossName in ipairs(_trackedBosses) do
+                            local found = (enemies and enemies:FindFirstChild(bossName)) or repStore:FindFirstChild(bossName)
+                            if found then
+                                local hum = found:FindFirstChildOfClass("Humanoid")
+                                local alive = (not hum) or (hum.Health > 0)
+                                if alive and not seenBosses[bossName] then
+                                    seenBosses[bossName] = true
+                                    local hpStr = hum and tostring(math.floor(hum.Health)) .. "/" .. tostring(math.floor(hum.MaxHealth)) or "?"
+                                    local fields = {
+                                        { name = "⚔️ Boss xuất hiện", value = "```" .. bossName .. "```", inline = true },
+                                        { name = "❤️ Máu", value = "```" .. hpStr .. "```", inline = true },
+                                    }
+                                    task.spawn(_whSender, nil, fields, "⚔️ Sở Tân Điếu Hub • Boss Alert", 15548997)
+                                end
+                            else
+                                seenBosses[bossName] = nil
+                            end
                         end
                     end
                 end)
             end
         end)
-
         _R[185].v648 = 345355290
         _C[5][1] = Crypto_Modules_2681({ _R[184] }, { _R[190] }, { _R[185] }, { _R[197] }, _C[209])
         _C[7][1] = cell3[1]
@@ -103933,8 +104236,6 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[5][1]()
         _C[5][1] = getgenv()
         _C[5][1].IsScriptLoading = false
-        _C[5][1] = { Name = "UI Settings", Icon = "rbxassetid://101463883805422" }
-        _R[49]:AddSettingsTab(_C[5][1])
         _C[5][1] = _R[185].fn18
         _C[5][1]()
         _R[13] = _R[49]
@@ -103954,14 +104255,14 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
     end
 end
 
-Crypto_Kasumi_Hub_Script_is_alr_1799 = function(up1, up2)
+Crypto_SoTan_Hub_Script_is_alr_1799 = function(up1, up2)
     return function(arg1)
         local r2
         local r4, r5 = up1(bit32.bxor(arg1, 328879200))
         local r3 = r4
         if r5 then
-            if getgenv().KasumiHubRunning ~= true then
-                if getgenv().KasumiHubRunning ~= game.JobId then
+            if getgenv().SoTanHubRunning ~= true then
+                if getgenv().SoTanHubRunning ~= game.JobId then
                     r2 = up2(bit32.bxor(r3, 187662614))
                     return
                 end
@@ -110120,10 +110421,10 @@ Crypto_rbxassetid_10709752996_4173 = function(...)
     r10[2] = _C12[1]
     table.move(r13, 1, r13.n, 3, r10)
     r33.Background = r35(r10)
-    r33.Primary = Color3.fromRGB(88, 101, 242)
+    r33.Primary = Color3.fromRGB(214, 160, 34)
     u11 = 501742357 == 440397213
-    r33.OnPrimary = Color3.fromRGB(61, 67, 135)
-    r33.ScrollBar = Color3.fromRGB(1, 76, 105)
+    r33.OnPrimary = Color3.fromRGB(150, 110, 22)
+    r33.ScrollBar = Color3.fromRGB(214, 160, 34)
     r33.Stroke = Color3.fromRGB(45, 45, 45)
     r33.Error = Color3.fromRGB(255, 102, 102)
     r33.Icons = Color3.fromRGB(232, 233, 235)
@@ -110144,7 +110445,7 @@ Crypto_rbxassetid_10709752996_4173 = function(...)
     _C12[1] = (93 + 447871858) == 47095656
     r6 = 501742357 // 93
     r14 = 105
-    r15.SliderBar = Color3.fromRGB(1, 76, r14)
+    r15.SliderBar = Color3.fromRGB(214, 160, 34)
     r13 = 233
     r15.SliderNumber = Color3.fromRGB(232, r13, 235)
     r33.Slider = r15
@@ -110856,7 +111157,7 @@ Http_realkidhub_realkid_refs_8162 = function(up1, up2)
     end
 end
 
-Crypto_kasumi_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
+Crypto_sotan_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
     return function()
         local _tfor_fn, _tfor_st, _tfor_var = {}, {}, {}
         local u9
@@ -110885,7 +111186,7 @@ Crypto_kasumi_hop_data_visited_3518 = function(cell1, cell2, up3, cell4, up5)
                         cell1[1][r5] = nil
                     end
 
-                    r3 = up3("kasumi_hop_data/visited.json")
+                    r3 = up3("Sở Tân Hub/hop_data/visited.json")
                     cell4[1] = r3
                     r3 = cell4[1]
                     r4 = game.JobId
@@ -111037,10 +111338,10 @@ Helper_CoreGui_9248 = function(up1)
     end
 end
 
-Loader_kasumi_hop_data_lair_hop_15374 = function(cell1, up2, up3)
+Loader_sotan_hop_data_lair_hop_15374 = function(cell1, up2, up3)
     return function(arg1, arg2)
         if not cell1[1] then
-            pcall(delfile, "kasumi_hop_data/lair_hop.json")
+            pcall(delfile, "Sở Tân Hub/hop_data/lair_hop.json")
         end
 
         up2:Disconnect()
@@ -111089,7 +111390,7 @@ Crypto_HttpService_9935 = function(up1)
             end
         end
 
-        local r1 = r7("kasumi_hop_data/lair_hop.json")
+        local r1 = r7("Sở Tân Hub/hop_data/lair_hop.json")
         local r2 = type(r1.at)
         u3 = "number"
         u5 = r2 ~= u3
@@ -111104,7 +111405,7 @@ Crypto_HttpService_9935 = function(up1)
             return 500999792, true
         end
 
-        u3 = getgenv().KasumiLairScan
+        u3 = getgenv().SoTanLairScan
         u4 = game.JobId
         if u3 == u4 then
             return 500999792, false
@@ -111112,18 +111413,18 @@ Crypto_HttpService_9935 = function(up1)
 
         r2 = getgenv()
         u4 = game.JobId
-        r2.KasumiLairScan = u4
+        r2.SoTanLairScan = u4
         if r1.stop then
             r2 = getgenv()
             u4 = game.JobId
-            r2.KasumiLairStop = u4
+            r2.SoTanLairStop = u4
             u3 = delfile
-            pcall(u3, "kasumi_hop_data/lair_hop.json")
+            pcall(u3, "Sở Tân Hub/hop_data/lair_hop.json")
             return 500999792, true
         end
 
         r2 = getgenv()
-        if r2.KasumiFromQueue then
+        if r2.SoTanFromQueue then
             up1()
         end
 
@@ -111134,7 +111435,7 @@ Crypto_HttpService_9935 = function(up1)
         end
         local r10 = r1("ScreenGui")
         _C12[1] = false
-        r10.Name = "KasumiLairScan"
+        r10.Name = "SoTanLairScan"
         r10.ResetOnSpawn = false
         r10.DisplayOrder = 1000
         local textButton = Instance.new("TextButton")
@@ -111164,7 +111465,7 @@ Crypto_HttpService_9935 = function(up1)
             pcall(function()
                 local r3 = _cap2
                 local r2 = r3.JSONEncode
-                writefile("kasumi_hop_data/lair_hop.json", r2(r3, { at = os.time(), stop = true }))
+                writefile("Sở Tân Hub/hop_data/lair_hop.json", r2(r3, { at = os.time(), stop = true }))
             end)
         end)
 
@@ -111265,7 +111566,7 @@ Crypto_HttpService_9935 = function(up1)
         _C14[1] = nil
         _C16[1] = nil
         _C17[1] = nil
-        local r18 = Crypto_kasumi_hop_data_visited_3518(_C16, _C14, r7, _C17, r31)
+        local r18 = Crypto_sotan_hop_data_visited_3518(_C16, _C14, r7, _C17, r31)
         u19 = nil
         u20 = nil
         local r33 = game:GetService("TeleportService").TeleportInitFailed
@@ -111276,7 +111577,7 @@ Crypto_HttpService_9935 = function(up1)
 
         u22 = bit32.bxor(119191969, bit32.bor(926712896 + 3573072827, 0))
         r32 = r32(r33, r34)
-        r2 = Loader_kasumi_hop_data_lair_hop_15374(_C12, r32, r10)
+        r2 = Loader_sotan_hop_data_lair_hop_15374(_C12, r32, r10)
         task.spawn(function()
             local r7 = game:GetService("ReplicatedStorage"):WaitForChild("__ServerBrowser", 60)
             _C14[1] = r7
@@ -111344,14 +111645,19 @@ Crypto_HttpService_9935 = function(up1)
                 u20 = false
                 _C17[1][r23] = os.time()
                 pcall(function()
-                    if not isfolder("kasumi_hop_data") then
-                        makefolder("kasumi_hop_data")
+                    if isfolder and makefolder then
+                        if not isfolder("Sở Tân Hub") then
+                            makefolder("Sở Tân Hub")
+                        end
+                        if not isfolder("Sở Tân Hub/hop_data") then
+                            makefolder("Sở Tân Hub/hop_data")
+                        end
                     end
 
-                    writefile("kasumi_hop_data/visited.json", HttpService:JSONEncode(_C17[1]))
+                    writefile("Sở Tân Hub/hop_data/visited.json", HttpService:JSONEncode(_C17[1]))
                     local r4 = HttpService
                     local r3 = r4.JSONEncode
-                    writefile("kasumi_hop_data/lair_hop.json", r3(r4, { at = os.time(), count = r9 }))
+                    writefile("Sở Tân Hub/hop_data/lair_hop.json", r3(r4, { at = os.time(), count = r9 }))
                 end)
 
                 local _cap1 = r23
@@ -111380,7 +111686,7 @@ Crypto_HttpService_9935 = function(up1)
             elseif _pc5 == 22900154 then
                 r1 = getgenv()
                 r23 = game.JobId
-                r1.KasumiLairStop = r23
+                r1.SoTanLairStop = r23
                 return 500999792, r2(460841038, true)
             elseif _pc5 == 22900160 then
                 r27 = os.clock()
@@ -111400,7 +111706,7 @@ Crypto_HttpService_9935 = function(up1)
                     if _C12[1] then
                         r1 = getgenv()
                         r23 = game.JobId
-                        r1.KasumiLairStop = r23
+                        r1.SoTanLairStop = r23
                     end
 
                     return 500999792, r2(460841038, true)
@@ -112514,7 +112820,7 @@ fn_8515 = function(cell1, up2, up3, cell4)
     end
 end
 
-Loader_Kasumi_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, cell6)
+Loader_SoTan_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, cell6)
     return function(arg1, arg2)
         local r2, result, r4, r5, r9
         if arg2 then
@@ -112541,8 +112847,13 @@ Loader_Kasumi_UI_Save_scale_fai_9395 = function(up1, up2, cell3, cell4, cell5, c
             end
 
             r2, result = pcall(function()
-                if isfolder and makefolder and not (isfolder("KasumiUi")) then
-                    makefolder("KasumiUi")
+                if isfolder and makefolder then
+                    if not isfolder("Sở Tân Hub") then
+                        makefolder("Sở Tân Hub")
+                    end
+                    if not isfolder("Sở Tân Hub/Ui") then
+                        makefolder("Sở Tân Hub/Ui")
+                    end
                 end
 
                 writefile(cell6[1], tostring(cell5[1]))
@@ -112753,7 +113064,7 @@ Crypto_TextButton_9820 = function(cell1, up2, up3, up4, cell5, cell6, cell7, cel
     end
 end
 
-Loader_Kasumi_Hub_giao_di_n_6284 = function(up1)
+Loader_SoTan_Hub_giao_di_n_6284 = function(up1)
     return function()
         local _pcall = pcall
         local r13 = up1[1]
@@ -112776,7 +113087,7 @@ Loader_Fn_10498 = function(up1, up2)
             r2(0.1)
             while 0 < #up2 do
                 r2 = table.remove(up2, 1)
-                r4 = Loader_Kasumi_Hub_giao_di_n_6284(r2)
+                r4 = Loader_SoTan_Hub_giao_di_n_6284(r2)
                 task.spawn(r4)
             end
         end
@@ -113025,8 +113336,8 @@ Destroy_5 = function(up1, cell2, cell3, up4, up5, up6)
 
             up4()
             up5:Destroy()
-            if up6.__kasumiHub == up1 then
-                up6.__kasumiHub = nil
+            if up6.__soTanHub == up1 then
+                up6.__soTanHub = nil
                 return
             end
 
@@ -113705,7 +114016,7 @@ AddParagraph_2 = function(up1, cell2, cell3, cell4, cell5, cell6)
         local r19 = r3
         local r18 = r19.SetAttribute
         local r21 = arg2.Text or ""
-        r18(r19, "KasumiParagraphText", r21)
+        r18(r19, "SoTanParagraphText", r21)
         local r5 = 8
         cell2[1](r3, 12, r5, 12, 8)
         u6 = 4
@@ -115200,8 +115511,8 @@ CreateWindow = function(__up)
         local r21 = arg2.Name or "Sở Tân Điếu Hub"
         local r22 = arg2.Subtitle or "premium"
         local r3 = __up[1][1].Themes
-        local r4 = arg2.Theme or "Violet"
-        r3 = r3[r4] or __up[1][1].Themes.Violet
+        local r4 = arg2.Theme or "Gold"
+        r3 = r3[r4] or __up[1][1].Themes.Gold
         local r5 = 2264414945 + 1904038981
         r4 = arg2.Accent
         if r4 then
@@ -115245,9 +115556,9 @@ CreateWindow = function(__up)
             r58 = _G
         end
 
-        if r58.__kasumiHub then
+        if r58.__soTanHub then
             pcall(function()
-                r58.__kasumiHub:Destroy()
+                r58.__soTanHub:Destroy()
             end)
         end
 
@@ -115262,9 +115573,9 @@ CreateWindow = function(__up)
         r59.Listening = false
         r59.EffectsEnabled = r3
         r59.IsMobile = __up[2][1]
-        r4 = arg2.Theme or "Violet"
+        r4 = arg2.Theme or "Gold"
         r59.ThemeName = r4
-        r58.__kasumiHub = r59
+        r58.__soTanHub = r59
         table.insert(__up[1][1].Windows, r59)
         local r60 = function(arg1, arg2)
             local r35 = arg1:Connect(arg2)
@@ -115320,12 +115631,12 @@ CreateWindow = function(__up)
         r8 = __up[2][1] and 0.85 or 1.25
         r5 = __up[2][1]
         if __up[2][1] then
-            r5 = "KasumiUi/MobileScale.txt"
+            r5 = "Sở Tân Hub/Ui/MobileScale.txt"
             r43 = r5
         elseif r5 then
             r43 = r5
         else
-            r43 = "KasumiUi/PCScale.txt"
+            r43 = "Sở Tân Hub/Ui/PCScale.txt"
         end
 
         if isfile then
@@ -116127,7 +116438,7 @@ CreateWindow = function(__up)
                 r44.Position = UDim2.new(0.5, u112.X.Offset + r66 * r2, 0.5, u112.Y.Offset + r67 * r2)
                 r46.Scale = r22
             end
-        end, Loader_Kasumi_UI_Save_scale_fai_9395(r59, r46, _C111, __up[2], _C68, { r43 }))
+        end, Loader_SoTan_UI_Save_scale_fai_9395(r59, r46, _C111, __up[2], _C68, { r43 }))
 
         _C113[1] = fn_14629({ __up[3], _C53, __up[5], __up[6], __up[7], { r63 }, { r62 }, __up[2], __up[11], __up[9], __up[16], __up[14], __up[1], __up[17], __up[12], _C113, { r59 }, __up[18], { r46 }, { r60 }, __up[15], __up[19] })
         r59.AddTab = AddTab({ __up[17], { r59 }, __up[3], __up[5], { r50 }, __up[6], __up[20], __up[11], { r52 }, { r63 }, __up[12], __up[2], { _C113[1] }, __up[9], __up[14] })
@@ -116372,8 +116683,14 @@ EnvCheck_Players_13475 = function(...)
     local r1 = bit32.bor(bit32.bor(218910879 + 284583296, 0) + 4010383999, 0)
     local r5 = {}
     local r23 = {}
-    local r24 = Color3.fromRGB(124, 96, 246)
-    local r25 = table.pack(Color3.fromRGB(98, 146, 246))
+    local r24 = Color3.fromRGB(214, 160, 34)
+    local r25 = table.pack(Color3.fromRGB(248, 220, 120))
+    r23[1] = r24
+    table.move(r25, 1, r25.n, 2, r23)
+    r5.Gold = r23
+    r23 = {}
+    r24 = Color3.fromRGB(124, 96, 246)
+    r25 = table.pack(Color3.fromRGB(98, 146, 246))
     r23[1] = r24
     table.move(r25, 1, r25.n, 2, r23)
     r5.Violet = r23
@@ -116411,7 +116728,7 @@ EnvCheck_Players_13475 = function(...)
         r5.Ice = r25
         r12.Themes = r5
         r6 = "Emerald"
-        r12.ThemeNames = { "Violet", "Rose", r6, "Sunset", "Ice" }
+        r12.ThemeNames = { "Gold", "Violet", "Rose", r6, "Sunset", "Ice" }
         r7 = "Sakura"
         u9 = "Embers"
         u11 = "Fireflies"
@@ -116604,11 +116921,22 @@ Crypto_fluxus_15492 = function(up1)
         if bit32.bxor(r5, 16078776) ~= 201554470 then
         end
         r12 = r12 or false
+        local r18 = queueteleport or false
+        local r20 = (type(krnl) == "table" and krnl.queue_on_teleport)
+            or (type(delta) == "table" and delta.queue_on_teleport)
+            or (type(codex) == "table" and codex.queue_on_teleport)
+            or (type(arceus) == "table" and arceus.queue_on_teleport)
+            or env.queueteleport
+            or env.queue_on_teleport
+            or env.queueonteleport
+            or false
         r5 = r4
         r5[1] = r10
         r5[2] = r14
         r5[3] = r16
         r5[4] = r12
+        r5[5] = r18
+        r5[6] = r20
         _tfor_fn[1], _tfor_st[1], _tfor_var[1] = __tfor_prep(r4, nil, nil)
         local _pc = 22900033
         while _pc do
@@ -116659,15 +116987,185 @@ Main = function(...)
         ["https://cdnrealkidhub.pages.dev/UINIU.LUA"] = EnvCheck_Players_13475,
         ["https://raw.githubusercontent.com/tlredz/Library/refs/heads/main/redz-V5-remake/main.luau"] = Crypto_rbxassetid_10709752996_4173,
     }
-    u8 = "local url = %q\ngetgenv().KasumiFromQueue = true\nfor i = 1, 6 do\n\tlocal ok, src = pcall(function()\n\t\treturn game:HttpGet(i %% 2 == 1 and url .. \"#v=\" .. os.time() or url)\n\tend)\n\tlocal fn = ok and type(src) == \"string\" and #src > 0 and loadstring(src)\n\tif fn then\n\t\tlocal done, err = pcall(fn)\n\t\tif done then\n\t\t\treturn\n\t\telseif getgenv().KasumiHubRunning == game.JobId or getgenv().KasumiLairScan == game.JobId then\n\t\t\terror(err, 0)\n\t\tend\n\t\twarn(\"[Sở Tân Điếu Hub] Loader loi, thu lai: \" .. tostring(err))\n\tend\n\ttask.wait(math.min(i, 3))\nend\nwarn(\"[Sở Tân Điếu Hub] Khong tu chay lai: khong tai duoc script tu link.\")"
-    u7 = string.format(u8, "https://api.luarmor.net/files/v4/loaders/7b139e3645909022d5b7a70becacc39e.lua")
+    pcall(function()
+        if type(writefile) ~= "function" then
+            return
+        end
+        local genv = getgenv()
+        local TARGET_DIR = "Sở Tân Hub"
+        local TARGET_FILE = "Sở Tân Hub/SoTanDieuHub.lua"
+
+        local function isValidHubSource(src)
+            return type(src) == "string"
+                and #src > 1000000
+                and string.find(src, "Crypto_fluxus_15492", 1, true) ~= nil
+                and string.find(src, "Sở Tân Điếu Hub", 1, true) ~= nil
+                and not string.find(string.lower(src), "luarmor.net", 1, true)
+        end
+
+        local function saveSource(src)
+            if not isValidHubSource(src) then
+                return false
+            end
+            if type(isfolder) == "function" and type(makefolder) == "function" then
+                local okd, exd = pcall(isfolder, TARGET_DIR)
+                if not (okd and exd) then
+                    pcall(makefolder, TARGET_DIR)
+                end
+            end
+            if type(isfile) == "function" and type(readfile) == "function" then
+                local okex, ex = pcall(isfile, TARGET_FILE)
+                if okex and ex then
+                    local okcur, cur = pcall(readfile, TARGET_FILE)
+                    if okcur and cur == src then
+                        genv.__SoTanDieuLocalFile = TARGET_FILE
+                        return true
+                    end
+                end
+            end
+            local okw = pcall(writefile, TARGET_FILE, src)
+            if okw and type(isfile) == "function" and type(readfile) == "function" then
+                local okv, exv = pcall(isfile, TARGET_FILE)
+                if okv and exv then
+                    local okr, saved = pcall(readfile, TARGET_FILE)
+                    if okr and type(saved) == "string" and #saved == #src then
+                        genv.__SoTanDieuLocalFile = TARGET_FILE
+                        print("[Sở Tân Điếu Hub] Đã tự lưu file vào Workspace: " .. TARGET_FILE)
+                        return true
+                    end
+                end
+            end
+            return false
+        end
+
+        if saveSource(genv.__SoTanDieuSource) then
+            return
+        end
+
+        local gi = (debug and debug.getinfo) or getinfo
+        local detectedPath = nil
+        if type(gi) == "function" then
+            local targets = { Main }
+            for lvl = 1, 4 do
+                targets[#targets + 1] = lvl
+            end
+            for _, t in ipairs(targets) do
+                local oki, info = pcall(gi, t, "S")
+                local src = oki and type(info) == "table" and info.source
+                if type(src) == "string" then
+                    if saveSource(src) then
+                        return
+                    end
+                    if not detectedPath and string.sub(src, 1, 1) == "@" then
+                        detectedPath = string.sub(src, 2)
+                    end
+                end
+            end
+        end
+
+        if type(genv.__SoTanDieuSourceUrl) == "string" and #genv.__SoTanDieuSourceUrl > 0 then
+            local okg, body = pcall(function()
+                return game:HttpGet(genv.__SoTanDieuSourceUrl)
+            end)
+            if okg and saveSource(body) then
+                return
+            end
+        end
+
+        if type(isfile) == "function" and type(readfile) == "function" then
+            local candidates = {}
+            if type(genv.__SoTanDieuLocalFile) == "string" and #genv.__SoTanDieuLocalFile > 0 then
+                candidates[#candidates + 1] = genv.__SoTanDieuLocalFile
+            end
+            if detectedPath and #detectedPath > 0 then
+                candidates[#candidates + 1] = detectedPath
+                local base = string.match(detectedPath, "([^/\\]+)$")
+                if base and base ~= detectedPath then
+                    candidates[#candidates + 1] = base
+                end
+            end
+            for _, f in ipairs({
+                TARGET_FILE,
+                "SoTanHub/SoTanDieuHub.lua",
+                "SoTanDieuHub.lua",
+                "Sở Tân Điếu Hub.lua",
+                "SoTanDieu Hub.lua",
+                "SởTânĐiếuHub.lua",
+                "SoTanDieu.lua",
+                "Sở Tân Điếu.lua",
+                "SởTânĐiếu.lua",
+                "01_SoTanDieuHub.lua",
+                "01_Sở Tân Hub.lua",
+                "01_Sở Tân Điếu Hub.lua",
+                "01_SoTanDieu.lua",
+                "01_Sở Tân Điếu.lua",
+            }) do
+                candidates[#candidates + 1] = f
+            end
+            for _, f in ipairs(candidates) do
+                if type(f) == "string" and #f > 0 then
+                    local okex, ex = pcall(isfile, f)
+                    if okex and ex then
+                        if f == TARGET_FILE then
+                            local okr, cur = pcall(readfile, f)
+                            if okr and isValidHubSource(cur) then
+                                genv.__SoTanDieuLocalFile = TARGET_FILE
+                                return
+                            end
+                        else
+                            local okr, cur = pcall(readfile, f)
+                            if okr and saveSource(cur) then
+                                return
+                            end
+                        end
+                    end
+                end
+            end
+            if type(listfiles) == "function" then
+                local okl, list = pcall(listfiles, "")
+                if not (okl and type(list) == "table" and #list > 0) then
+                    okl, list = pcall(listfiles, ".")
+                end
+                if okl and type(list) == "table" then
+                    for _, path in ipairs(list) do
+                        if type(path) == "string" then
+                            local base = string.match(path, "([^/\\]+)$") or path
+                            local low = string.lower(base)
+                            if (string.find(low, "%.lua$") or string.find(low, "%.txt$"))
+                                and (string.find(low, "sotandieu", 1, true)
+                                    or string.find(low, "so tan dieu", 1, true)
+                                    or string.find(low, "sở tân điếu", 1, true)
+                                    or string.find(low, "sotanhub", 1, true)
+                                    or string.find(low, "so tan hub", 1, true)
+                                    or string.find(base, "Sở Tân Điếu", 1, true)
+                                    or string.find(base, "Sở Tân Hub", 1, true)) then
+                                for _, cand in ipairs({ path, base }) do
+                                    local okex, ex = pcall(isfile, cand)
+                                    if okex and ex then
+                                        local okr, cur = pcall(readfile, cand)
+                                        if okr and saveSource(cur) then
+                                            return
+                                        end
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        genv.__SoTanDieuLocalFile = genv.__SoTanDieuLocalFile or TARGET_FILE
+    end)
+    u8 = "getgenv().SoTanFromQueue = true\nlocal TARGET_FILE = \"Sở Tân Hub/SoTanDieuHub.lua\"\nlocal files = {\n\tTARGET_FILE,\n\t\"SoTanHub/SoTanDieuHub.lua\",\n\t\"SoTanDieuHub.lua\",\n\t\"Sở Tân Điếu Hub.lua\",\n\t\"SoTanDieu Hub.lua\",\n\t\"SởTânĐiếuHub.lua\",\n\t\"SoTanDieu.lua\",\n\t\"Sở Tân Điếu.lua\",\n\t\"SởTânĐiếu.lua\",\n\t\"01_SoTanDieuHub.lua\",\n\t\"01_Sở Tân Hub.lua\",\n\t\"01_Sở Tân Điếu Hub.lua\",\n\t\"01_SoTanDieu.lua\",\n\t\"01_Sở Tân Điếu.lua\",\n\t\"SoTanDieuHub.txt\",\n\t\"Sở Tân Điếu Hub.txt\",\n}\nlocal custom = getgenv().__SoTanDieuLocalFile\nif type(custom) == \"string\" and #custom > 0 and custom ~= TARGET_FILE then\n\ttable.insert(files, 1, custom)\nend\nlocal function tryFile(f)\n\tif type(f) ~= \"string\" or #f == 0 then\n\t\treturn false, false\n\tend\n\tlocal okf, ex = pcall(isfile, f)\n\tif not (okf and ex) then\n\t\treturn false, false\n\tend\n\tlocal okr, src = pcall(readfile, f)\n\tif not (okr and type(src) == \"string\" and #src > 0) then\n\t\treturn false, false\n\tend\n\tif string.find(string.lower(src), \"luarmor.net\", 1, true) then\n\t\treturn false, false\n\tend\n\tlocal okl, fn = pcall(loadstring, src, \"@\" .. f)\n\tif not (okl and type(fn) == \"function\") then\n\t\treturn false, false\n\tend\n\tlocal done, err = pcall(fn)\n\tif done then\n\t\tgetgenv().__SoTanDieuLocalFile = f\n\t\treturn true, true\n\telseif getgenv().SoTanHubRunning == game.JobId or getgenv().SoTanLairScan == game.JobId then\n\t\terror(err, 0)\n\tend\n\twarn(\"[Sở Tân Điếu Hub] Loader loi, thu lai: \" .. tostring(err))\n\treturn true, false\nend\nfor i = 1, 6 do\n\tif type(isfile) == \"function\" and type(readfile) == \"function\" and type(loadstring) == \"function\" then\n\t\tfor _, f in ipairs(files) do\n\t\t\tlocal tried, ok = tryFile(f)\n\t\t\tif ok then\n\t\t\t\treturn\n\t\t\tend\n\t\t\tif tried then\n\t\t\t\tbreak\n\t\t\tend\n\t\tend\n\t\tif type(listfiles) == \"function\" then\n\t\t\tlocal okl, list = pcall(listfiles, \"\")\n\t\t\tif not (okl and type(list) == \"table\" and #list > 0) then\n\t\t\t\tokl, list = pcall(listfiles, \".\")\n\t\t\tend\n\t\t\tif okl and type(list) == \"table\" then\n\t\t\t\tfor _, path in ipairs(list) do\n\t\t\t\t\tif type(path) == \"string\" then\n\t\t\t\t\t\tlocal base = string.match(path, \"([^/\\\\]+)$\") or path\n\t\t\t\t\t\tlocal low = string.lower(base)\n\t\t\t\t\t\tif (string.find(low, \"%.lua$\") or string.find(low, \"%.txt$\"))\n\t\t\t\t\t\t\tand (string.find(low, \"sotandieu\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(low, \"so tan dieu\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(low, \"sở tân điếu\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(low, \"sotanhub\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(low, \"so tan hub\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(base, \"Sở Tân Điếu\", 1, true)\n\t\t\t\t\t\t\t\tor string.find(base, \"Sở Tân Hub\", 1, true)) then\n\t\t\t\t\t\t\tlocal tried, ok = tryFile(path)\n\t\t\t\t\t\t\tif ok then\n\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tif not tried and base ~= path then\n\t\t\t\t\t\t\t\ttried, ok = tryFile(base)\n\t\t\t\t\t\t\t\tif ok then\n\t\t\t\t\t\t\t\t\treturn\n\t\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\t\tif tried then\n\t\t\t\t\t\t\t\tbreak\n\t\t\t\t\t\t\tend\n\t\t\t\t\t\tend\n\t\t\t\t\tend\n\t\t\t\tend\n\t\t\tend\n\t\tend\n\tend\n\ttask.wait(math.min(i, 3))\nend\nwarn(\"[Sở Tân Điếu Hub] Khong tu chay lai: hay luu file SoTanDieuHub.lua vao thu muc Workspace cua executor.\")"
+    u7 = u8
     u8 = Crypto_fluxus_15492(u7)
     u9 = Http_realkidhub_realkid_refs_8162(u11, u7)
     u10 = Crypto_HttpService_9935(u8)
     _C13[1] = bit32.bxor(r3, 1296004694)
     u16 = AntiDebug_Players_1165({ u9 }, { u8 }, _C13)
     _C13[1] = bit32.bxor(_C13[1], bit32.bxor(arg3, 1884071684))
-    Crypto_Kasumi_Hub_Script_is_alr_1799(u10, u16)(237761312)
+    Crypto_SoTan_Hub_Script_is_alr_1799(u10, u16)(237761312)
 end
 
 return Main(...)
