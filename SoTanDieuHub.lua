@@ -20948,6 +20948,7 @@ Loader_Webhook_B_o_c_o_t_i_kho_4688 = function(cell1, up2)
     return function()
         local r2, r3, r4, r8
         local _pc = 8700039
+        local _dataSynced = false
         while _pc do
             if _pc == 8700039 then
                 r3 = 1
@@ -20958,10 +20959,26 @@ Loader_Webhook_B_o_c_o_t_i_kho_4688 = function(cell1, up2)
                     break
                 end
             elseif _pc == 8700001 then
-                r2 = tick()
-                cell1[1] = r2
-                r2, r3, r4 = pcall(up2)
-                _pc = r2 and 8700004 or 8700011
+                local _curPlr = plr or game:GetService("Players").LocalPlayer
+                local _pData = _curPlr and _curPlr:FindFirstChild("Data")
+                if not (_pData and _pData:FindFirstChild("Level")) then
+                    _pc = 8700039
+                else
+                    if not _dataSynced then
+                        _dataSynced = true
+                        local _genvS = (type(getgenv) == "function" and getgenv()) or {}
+                        if type(_genvS.__SoTanWebhookSession) == "table" and (_genvS.__SoTanWebhookSession.StartLevel or 0) == 0 then
+                            _genvS.__SoTanWebhookSession.StartTime = os.time()
+                            _genvS.__SoTanWebhookSession.StartLevel = tonumber(_pData.Level.Value) or 0
+                            _genvS.__SoTanWebhookSession.StartBeli = (_pData:FindFirstChild("Beli") and tonumber(_pData.Beli.Value)) or 0
+                            _genvS.__SoTanWebhookSession.StartFrags = (_pData:FindFirstChild("Fragments") and tonumber(_pData.Fragments.Value)) or 0
+                        end
+                    end
+                    r2 = tick()
+                    cell1[1] = r2
+                    r2, r3, r4 = pcall(up2)
+                    _pc = r2 and 8700004 or 8700011
+                end
             elseif _pc == 8700004 then
                 _pc = not r3 and 8700009 or 8700039
             elseif _pc == 8700009 then
@@ -20980,7 +20997,7 @@ Loader_Webhook_B_o_c_o_t_i_kho_4688 = function(cell1, up2)
                 local _intervalSec = math.clamp(tonumber(_G.SoTanWebhookInterval) or 5, 1, 60) * 60
                 _pc = _intervalSec <= r2 - cell1[1] and 8700001 or 8700039
             elseif _pc == 8700036 then
-                _pc = _G.WebhookProfile and 8700019 or 8700039
+                _pc = (_G.WebhookProfile ~= false) and 8700019 or 8700039
             else
                 break
             end
@@ -34260,21 +34277,25 @@ Http_SoTan_Hub_6707 = function(cell1)
         return nil
     end
 
-    local function getAvatarUrl(curPlr)
-        local genv = (type(getgenv) == "function" and getgenv()) or {}
-        if type(genv.__SoTanWebhookAvatar) == "string" and #genv.__SoTanWebhookAvatar > 0 then
-            return genv.__SoTanWebhookAvatar
+    local logoUrl = "https://tr.rbxcdn.com/180DAY-2544b61f155403fcbc315238b5cd9a88/420/420/Image/Png/noFilter"
+
+    local function getEmbedThumbUrl(curPlr)
+        if _G.SoTanWebhookUsePlayerAvatar ~= true or not curPlr then
+            return logoUrl
         end
-        local fallback = "https://tr.rbxcdn.com/180DAY-06ca6becd9b29dd154141fc395e104cd/150/150/Image/Png/noFilter"
+        local genv = (type(getgenv) == "function" and getgenv()) or {}
+        if type(genv.__SoTanPlayerAvatarUrl) == "string" and string.find(genv.__SoTanPlayerAvatarUrl, "^https?://") then
+            return genv.__SoTanPlayerAvatarUrl
+        end
         local ok, url = pcall(function()
             local ps = game:GetService("Players")
             return ps:GetUserThumbnailAsync(curPlr.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
         end)
         if ok and type(url) == "string" and string.find(url, "^https?://") then
-            genv.__SoTanWebhookAvatar = url
+            genv.__SoTanPlayerAvatarUrl = url
             return url
         end
-        return fallback
+        return logoUrl
     end
 
     local function clampText(s, maxLen)
@@ -34289,6 +34310,9 @@ Http_SoTan_Hub_6707 = function(cell1)
         local reqFn = getHttpRequest()
         local defaultUrl = "https://discord.com/api/webhooks/1588502042589270056/uRAcCngqRXNzcQQWUbfvOdBYq2w45B79wEQUSmmZfD5Ab7Xu2wSVOBUYUOoO4zPw_wCV"
         local url = _G.DiscordWebhookURL
+        if _G.SoTanWebhookUserCleared == true and (type(url) ~= "string" or url == "") then
+            return false, "Webhook URL đã bị xóa trong cài đặt"
+        end
         if type(url) ~= "string" or url == "" then
             url = defaultUrl
         end
@@ -34300,7 +34324,7 @@ Http_SoTan_Hub_6707 = function(cell1)
         end
 
         local curPlr = plr or game:GetService("Players").LocalPlayer
-        local avatarUrl = getAvatarUrl(curPlr)
+        local thumbUrl = getEmbedThumbUrl(curPlr)
         local displayName = (curPlr and curPlr.DisplayName) or "Player"
         local userName = (curPlr and curPlr.Name) or "Unknown"
 
@@ -34366,17 +34390,17 @@ Http_SoTan_Hub_6707 = function(cell1)
 
         local payload = {
             username = "Sở Tân Điếu Hub",
-            avatar_url = avatarUrl,
+            avatar_url = logoUrl,
             embeds = {
                 {
                     title = clampText(arg3 or "Sở Tân Điếu Hub Notification", 250),
                     color = colorVal,
-                    thumbnail = { url = avatarUrl },
+                    thumbnail = { url = thumbUrl },
                     description = "**Theo dõi phiên chơi**\nTài khoản: " .. accountLine,
                     fields = fields,
                     footer = {
                         text = "Sở Tân Điếu Hub • " .. os.date("%H:%M:%S %d/%m/%Y"),
-                        icon_url = avatarUrl,
+                        icon_url = logoUrl,
                     },
                     timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ"),
                 },
@@ -103808,7 +103832,7 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             }
         end
         local _defaultWhUrl = "https://discord.com/api/webhooks/1588502042589270056/uRAcCngqRXNzcQQWUbfvOdBYq2w45B79wEQUSmmZfD5Ab7Xu2wSVOBUYUOoO4zPw_wCV"
-        if type(_G.DiscordWebhookURL) ~= "string" or _G.DiscordWebhookURL == "" then
+        if type(_G.DiscordWebhookURL) ~= "string" or (_G.DiscordWebhookURL == "" and _G.SoTanWebhookUserCleared ~= true) then
             _G.DiscordWebhookURL = _defaultWhUrl
         end
         local _whSender = Http_SoTan_Hub_6707({ game:GetService("HttpService") })
@@ -103817,11 +103841,15 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _R[118]:Section("Kết nối & Tuỳ chỉnh Webhook")
         _R[118]:Textbox({
             Text = "Webhook URL",
-            Description = "URL webhook Discord thu thập Server / Event / Báo cáo",
+            Description = "URL webhook Discord thu thập Server / Event / Báo cáo (xóa trắng để tắt gửi)",
             Default = _G.DiscordWebhookURL or _defaultWhUrl,
             Placeholder = "https://discord.com/api/webhooks/...",
             Flag = "discord_webhook_url",
-            Callback = fn_11944,
+            Callback = function(val)
+                local cleanVal = tostring(val or ""):match("^%s*(.-)%s*$") or ""
+                _G.SoTanWebhookUserCleared = (cleanVal == "")
+                fn_11944(cleanVal)
+            end,
         })
         _R[118]:Dropdown({
             Text = "Chế độ ping Discord",
@@ -103868,6 +103896,16 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
             end,
         })
         _G.SoTanWebhookIncludeJoin = true
+        _R[118]:Toggle({
+            Text = "Dùng Avatar nhân vật ở Thumbnail",
+            Description = "Tắt: dùng Logo Sở Tân Điếu (mặc định). Bật: hiện avatar Roblox của bạn ở khung ảnh phụ",
+            Default = false,
+            Flag = "discord_use_player_avatar",
+            Callback = function(val)
+                _G.SoTanWebhookUsePlayerAvatar = val
+            end,
+        })
+        _G.SoTanWebhookUsePlayerAvatar = false
         _R[118]:Button({
             Name = "Test Webhook (Kiểm tra kết nối)",
             Desc = "Gửi tin nhắn thử nghiệm tới Discord và đo độ trễ phản hồi",
@@ -103921,24 +103959,31 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
         _C[81][1] = Helper_Blox_Fruit_16181(_R[63], _C[69])
         _R[185].fn123 = fn123(_R[184])
         _R[92] = Crypto_Data_4226(_R[46], _R[63], _R[185], _C[69])
-        _C[93][1] = 0
+        _G.SoTanWebhookInterval = 5
+        local _savedProfileFlag = (_genvWh.Flags and _genvWh.Flags.discord_notice_profile)
+        if _savedProfileFlag == false then
+            _G.WebhookProfile = false
+        else
+            _G.WebhookProfile = true
+        end
+        _C[93][1] = tick() - (_G.SoTanWebhookInterval * 60) + 15
 
         _R[118]:Section("Báo cáo tài khoản & Cày cấp")
         _R[118]:Toggle({
             Text = "Account Profile Alert",
-            Description = "Tự động gửi báo cáo tài khoản định kỳ (Level, Beli, Fragments, Kho, Tiến độ)",
-            Default = false,
+            Description = "Tự động gửi báo cáo tài khoản định kỳ mỗi 5 phút (tắt hoặc xóa URL Webhook để dừng)",
+            Default = (_G.WebhookProfile ~= false),
             Flag = "discord_notice_profile",
             Callback = function(arg1)
-                _G.WebhookProfile = arg1
+                _G.WebhookProfile = (arg1 == true)
                 if arg1 then
-                    _C[93][1] = 0
+                    _C[93][1] = tick() - (math.clamp(tonumber(_G.SoTanWebhookInterval) or 5, 1, 60) * 60) + 10
                 end
             end,
         })
         _R[118]:Slider({
             Text = "Chu kỳ báo cáo tài khoản (phút)",
-            Description = "Khoảng thời gian tự gửi Account Profile Alert (1–60 phút)",
+            Description = "Khoảng thời gian tự gửi Account Profile Alert (1–60 phút, mặc định 5 phút)",
             Min = 1,
             Max = 60,
             Default = 5,
@@ -103947,7 +103992,6 @@ AntiDebug_Players_1165 = function(cell1, cell2, cell3)
                 _G.SoTanWebhookInterval = math.clamp(tonumber(val) or 5, 1, 60)
             end,
         })
-        _G.SoTanWebhookInterval = 5
         _R[118]:Button({
             Name = "Gửi báo cáo tài khoản ngay",
             Desc = "Kiểm tra thông tin và gửi báo cáo tài khoản đầy đủ tới Discord",
